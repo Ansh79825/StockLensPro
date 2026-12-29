@@ -1,0 +1,4 @@
+-keep class com.stocklens.pro.core.network.** { *; }
+-keep class com.stocklens.pro.core.model.** { *; }
+-dontwarn okhttp3.**
+-dontwarn retrofit2.**

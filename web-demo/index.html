@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>StockLens Pro — Interactive Financial Intelligence Terminal</title>
+<style>
+  :root {
+    --bg: #090d14;
+    --surface: #101722;
+    --elevated: #172132;
+    --border: #223047;
+    --primary: #10b981;
+    --primary-bg: rgba(16, 185, 129, 0.14);
+    --pos: #16c784;
+    --neg: #ef4444;
+    --warn: #f59e0b;
+    --info: #38bdf8;
+    --text: #f1f5f9;
+    --muted: #8e9db5;
+    --dim: #64748b;
+  }
+  [data-theme="amoled"] {
+    --bg: #000000;
+    --surface: #090c10;
+    --elevated: #11161e;
+    --border: #1e2530;
+  }
+  [data-theme="light"] {
+    --bg: #f3f6fa;
+    --surface: #ffffff;
+    --elevated: #f8fafc;
+    --border: #d9e2ec;
+    --primary: #059669;
+    --primary-bg: rgba(5, 150, 105, 0.12);
+    --pos: #059669;
+    --neg: #dc2626;
+    --text: #0f172a;
+    --muted: #475569;
+    --dim: #64748b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+  }
+  header {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(16, 23, 34, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 18px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+  [data-theme="light"] header { background: rgba(255,255,255,0.92); }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo {
+    width: 34px; height: 34px; border-radius: 9px; background: var(--bg);
+    border: 1px solid var(--border); display: grid; place-items: center;
+  }
+  .badge {
+    font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px;
+    background: rgba(245, 158, 11, 0.16); color: var(--warn); letter-spacing: 0.4px;
+  }
+  .badge-green { background: var(--primary-bg); color: var(--primary); }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .btn {
+    border: 1px solid var(--border); background: var(--elevated); color: var(--text);
+    padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-primary { background: var(--primary); border-color: var(--primary); color: #04261b; }
+  [data-theme="light"] .btn-primary { color: #fff; }
+  nav {
+    display: flex; gap: 6px; padding: 10px 18px; overflow-x: auto;
+    border-bottom: 1px solid var(--border); background: var(--surface);
+  }
+  nav button {
+    border: 1px solid var(--border); background: transparent; color: var(--muted);
+    padding: 6px 13px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  }
+  nav button.active { background: var(--primary-bg); color: var(--primary); border-color: var(--primary); }
+  main { max-width: 1180px; margin: 0 auto; padding: 18px; }
+  .grid { display: grid; gap: 14px; }
+  .grid-4 { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+  }
+  .card h3 { font-size: 14px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+  .big { font-size: 22px; font-weight: 700; }
+  .pos { color: var(--pos); }
+  .neg { color: var(--neg); }
+  .muted { color: var(--muted); font-size: 12px; }
+  .dim { color: var(--dim); font-size: 11px; }
+  .pill {
+    display: inline-block; padding: 2px 7px; border-radius: 5px; font-size: 11px; font-weight: 700;
+  }
+  .pill-pos { background: rgba(22,199,132,0.14); color: var(--pos); }
+  .pill-neg { background: rgba(239,68,68,0.14); color: var(--neg); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 8px 6px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { color: var(--dim); font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; }
+  tr.click-row { cursor: pointer; }
+  tr.click-row:hover { background: var(--elevated); }
+  .heatmap { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 4px; }
+  .tile {
+    border-radius: 7px; padding: 14px 8px; color: #fff; text-align: center; cursor: pointer;
+    display: flex; flex-direction: column; justify-content: center; gap: 2px;
+  }
+  .tile b { font-size: 13px; }
+  .tile span { font-size: 11px; opacity: 0.92; }
+  input, select, textarea {
+    width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 10px; font-size: 13px; font-family: inherit;
+  }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  canvas { width: 100%; height: 290px; display: block; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .chip {
+    font-size: 11px; padding: 4px 9px; border-radius: 6px; border: 1px solid var(--border);
+    background: var(--elevated); color: var(--muted); cursor: pointer;
+  }
+  .chip.on { background: var(--primary-bg); color: var(--primary); border-color: var(--primary); }
+  .hidden { display: none; }
+  footer {
+    max-width: 1180px; margin: 16px auto 30px; padding: 0 18px; color: var(--dim); font-size: 11px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <rect x="3" y="13" width="3" height="8" rx="1" fill="#10b981"/>
+        <rect x="8.5" y="9" width="3" height="12" rx="1" fill="#10b981"/>
+        <rect x="14" y="6" width="3" height="15" rx="1" fill="#10b981"/>
+        <rect x="19" y="3" width="3" height="18" rx="1" fill="#38bdf8"/>
+      </svg>
+    </div>
+    <div>
+      <div style="font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px;">
+        StockLens Pro <span class="badge">DEMO DATA</span>
+      </div>
+      <div class="dim">Interactive Web Preview of the Native Android & FastAPI Platform</div>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="btn" id="themeBtn" onclick="cycleTheme()">Theme: Dark</button>
+    <a class="btn btn-primary" href="https://github.com/Ansh79825/StockLensPro/releases/latest" target="_blank" rel="noopener">Download Android APK</a>
+    <a class="btn" href="https://github.com/Ansh79825/StockLensPro" target="_blank" rel="noopener">GitHub Repo</a>
+  </div>
+</header>
+
+<nav>
+  <button class="active" data-tab="dashboard" onclick="switchTab('dashboard')">Dashboard</button>
+  <button data-tab="markets" onclick="switchTab('markets')">Heatmap</button>
+  <button data-tab="screener" onclick="switchTab('screener')">Screener</button>
+  <button data-tab="chart" onclick="switchTab('chart')">Chart Terminal</button>
+  <button data-tab="portfolio" onclick="switchTab('portfolio')">Portfolio</button>
+  <button data-tab="paper" onclick="switchTab('paper')">Paper Trade</button>
+  <button data-tab="ai" onclick="switchTab('ai')">Lens AI</button>
+</nav>
+
+<main>
+  <!-- DASHBOARD -->
+  <section id="tab-dashboard" class="grid">
+    <div class="grid grid-4" id="indicesGrid"></div>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Market Breadth & Sentiment <span class="badge badge-green">Constructive (67/100)</span></h3>
+        <div style="height:8px;border-radius:4px;overflow:hidden;display:flex;margin:10px 0;">
+          <div style="width:67%;background:var(--pos)"></div>
+          <div style="width:33%;background:var(--neg)"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:13px;">
+          <div><span class="dim">Advances</span><br><b class="pos" id="advCount">0</b></div>
+          <div><span class="dim">Declines</span><br><b class="neg" id="decCount">0</b></div>
+          <div><span class="dim">INDIA VIX</span><br><b>13.42 (-3.45%)</b></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Android App Architecture Snapshot</h3>
+        <p class="muted">Native Kotlin + Jetpack Compose + Material 3 + Hilt + Room + DataStore + Retrofit + Compose Canvas Financial Charting Engine + FastAPI PostgreSQL/Redis Backend.</p>
+        <div class="chips" style="margin-top:10px;">
+          <span class="chip on">18 Gradle Modules</span>
+          <span class="chip on">25+ Screener Presets</span>
+          <span class="chip on">Safe AST Parser</span>
+          <span class="chip on">XIRR & Backtester</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Top Market Movers <span class="dim">Click any stock to open Chart Terminal</span></h3>
+      <div style="overflow-x:auto"><table><thead><tr><th>Symbol</th><th>Company</th><th>Sector</th><th>Price</th><th>1D %</th><th>MCap</th><th>P/E</th><th>ROCE</th></tr></thead><tbody id="moversBody"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- HEATMAP -->
+  <section id="tab-markets" class="hidden grid">
+    <div class="card">
+      <h3>Market-Cap Weighted Heatmap <span class="dim">NSE / BSE Demo Universe</span></h3>
+      <div class="heatmap" id="heatmapGrid"></div>
+    </div>
+  </section>
+
+  <!-- SCREENER -->
+  <section id="tab-screener" class="hidden grid">
+    <div class="card">
+      <h3>Safe AST Stock Screener</h3>
+      <textarea id="scrInput" rows="2" class="mono">MarketCap > 10000 Cr AND ROCE > 20 AND DebtToEquity < 0.5</textarea>
+      <div class="chips" id="presetChips"></div>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:6px;">
+        <button class="btn btn-primary" onclick="runScreenerUI()">Run Screen</button>
+        <span id="scrStatus" class="muted"></span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Matching Stocks</h3>
+      <div style="overflow-x:auto"><table><thead><tr><th>Symbol</th><th>Sector</th><th>Price</th><th>1D %</th><th>MCap (Cr)</th><th>P/E</th><th>ROE %</th><th>ROCE %</th><th>D/E</th><th>RSI(14)</th></tr></thead><tbody id="scrBody"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- CHART TERMINAL -->
+  <section id="tab-chart" class="hidden grid">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px;">
+        <div>
+          <h3 style="margin:0;font-size:18px;" id="chartTitle">INFY — Infosys Ltd</h3>
+          <div class="muted" id="chartSub">NSE · IT Services · DEMO OHLCV Series</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <select id="chartSym" onchange="drawChart()" style="width:auto;"></select>
+          <button class="chip on" id="indSma20" onclick="toggleInd('sma20')">SMA 20</button>
+          <button class="chip" id="indEma20" onclick="toggleInd('ema20')">EMA 20</button>
+          <button class="chip" id="indBb" onclick="toggleInd('bb')">Bollinger</button>
+        </div>
+      </div>
+      <canvas id="priceCanvas" width="1100" height="320"></canvas>
+      <div class="dim" style="margin-top:8px;" id="chartHud">Hover/move cursor over candles to inspect OHLCV values.</div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="tab-portfolio" class="hidden grid">
+    <div class="grid grid-4">
+      <div class="card"><div class="dim">Current Value</div><div class="big">₹1,93,420.50</div></div>
+      <div class="card"><div class="dim">Invested Capital</div><div class="big">₹1,63,115.00</div></div>
+      <div class="card"><div class="dim">Unrealized P&L</div><div class="big pos">+₹30,305.50</div></div>
+      <div class="card"><div class="dim">Est. XIRR (Demo)</div><div class="big pos">+24.6%</div></div>
+    </div>
+    <div class="card">
+      <h3>Sample Holdings (Weighted Average Cost Basis)</h3>
+      <table><thead><tr><th>Symbol</th><th>Qty</th><th>Avg Cost</th><th>LTP</th><th>P&L</th><th>Weight</th></tr></thead>
+      <tbody>
+        <tr><td><b>INFY</b></td><td>25</td><td>₹1,521.00</td><td>₹1,785.00</td><td class="pos">+17.36%</td><td>23.1%</td></tr>
+        <tr><td><b>HDFCBANK</b></td><td>20</td><td>₹1,581.25</td><td>₹1,715.00</td><td class="pos">+8.46%</td><td>17.7%</td></tr>
+        <tr><td><b>SUNPHARMA</b></td><td>18</td><td>₹1,491.11</td><td>₹1,845.00</td><td class="pos">+23.73%</td><td>17.2%</td></tr>
+        <tr><td><b>LT</b></td><td>10</td><td>₹3,292.50</td><td>₹3,640.00</td><td class="pos">+10.55%</td><td>18.8%</td></tr>
+        <tr><td><b>TCS</b></td><td>8</td><td>₹3,783.12</td><td>₹4,120.00</td><td class="pos">+8.90%</td><td>17.0%</td></tr>
+      </tbody></table>
+    </div>
+  </section>
+
+  <!-- PAPER TRADING -->
+  <section id="tab-paper" class="hidden grid">
+    <div class="card" style="border-color:var(--warn);">
+      <span class="badge">PAPER TRADING — VIRTUAL MONEY ONLY</span>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:10px;">
+        <div><div class="dim">Virtual Cash</div><div class="big" id="ptCash">₹10,00,000.00</div></div>
+        <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;">
+          <div><label class="dim">Symbol</label><select id="ptSym" style="width:120px;"></select></div>
+          <div><label class="dim">Qty</label><input id="ptQty" type="number" value="10" min="1" style="width:90px;"></div>
+          <button class="btn btn-primary" onclick="placePaper('BUY')">Virtual BUY</button>
+          <button class="btn" style="background:rgba(239,68,68,0.18);color:var(--neg);" onclick="placePaper('SELL')">Virtual SELL</button>
+        </div>
+      </div>
+      <div id="ptLog" class="muted" style="margin-top:10px;">Place a simulated order to test paper-trading flow.</div>
+    </div>
+  </section>
+
+  <!-- LENS AI -->
+  <section id="tab-ai" class="hidden grid">
+    <div class="card">
+      <h3>Lens AI Research Assistant <span class="badge badge-green">Grounded Offline Mode</span></h3>
+      <div style="display:flex;gap:8px;margin-bottom:8px;">
+        <input id="aiInput" placeholder="e.g. Find companies with strong profitability, low debt, and growth" />
+        <button class="btn btn-primary" onclick="askLensAI()">Ask</button>
+      </div>
+      <div class="chips">
+        <span class="chip" onclick="quickAI('Find companies with strong profitability, low debt, and growth')">Quality + Low Debt Screen</span>
+        <span class="chip" onclick="quickAI('Compare INFY and TCS')">Compare INFY vs TCS</span>
+        <span class="chip" onclick="quickAI('Explain ROCE vs ROE')">Explain ROCE vs ROE</span>
+      </div>
+      <div id="aiOut" class="card" style="background:var(--bg);margin-top:10px;white-space:pre-line;font-size:13px;">Ask Lens AI to convert natural language into a validated screener query or explain financial concepts using grounded DEMO data.</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <b>Disclaimer:</b> StockLens Pro is an educational research & paper-trading platform. All prices, fundamentals, and historical candles in this live preview use deterministic DEMO data and are NOT live NSE/BSE market quotes or investment advice.
+</footer>
+
+<script>
+const STOCKS = [
+  {s:"RELIANCE",n:"Reliance Industries",sec:"Energy",p:1285,c:0.84,mcap:1738500,pe:24.6,roe:9.8,roce:11.4,de:0.42,rg:15.2,dy:0.40,rsi:56.2},
+  {s:"TCS",n:"Tata Consultancy Services",sec:"IT Services",p:4120,c:1.12,mcap:1490500,pe:31.2,roe:48.2,roce:56.5,de:0.06,rg:11.8,dy:1.48,rsi:59.4},
+  {s:"HDFCBANK",n:"HDFC Bank Ltd",sec:"Banking",p:1715,c:0.52,mcap:1304500,pe:18.4,roe:15.8,roce:14.2,de:0.0,rg:19.2,dy:1.15,rsi:54.0},
+  {s:"BHARTIARTL",n:"Bharti Airtel Ltd",sec:"Telecom",p:1620,c:1.28,mcap:922800,pe:54.6,roe:16.4,roce:14.8,de:2.38,rg:14.2,dy:0.50,rsi:63.1},
+  {s:"ICICIBANK",n:"ICICI Bank Ltd",sec:"Banking",p:1295,c:0.78,mcap:912800,pe:19.2,roe:17.9,roce:15.6,de:0.0,rg:21.5,dy:0.78,rsi:58.3},
+  {s:"INFY",n:"Infosys Ltd",sec:"IT Services",p:1785,c:1.45,mcap:741200,pe:27.4,roe:31.8,roce:38.4,de:0.09,rg:12.6,dy:2.35,rsi:61.1},
+  {s:"ITC",n:"ITC Ltd",sec:"FMCG",p:478,c:-0.35,mcap:598400,pe:28.4,roe:28.2,roce:37.6,de:0.01,rg:10.4,dy:2.88,rsi:48.2},
+  {s:"HINDUNILVR",n:"Hindustan Unilever",sec:"FMCG",p:2460,c:-0.62,mcap:577900,pe:55.8,roe:20.4,roce:27.8,de:0.03,rg:7.8,dy:1.72,rsi:44.5},
+  {s:"LT",n:"Larsen & Toubro",sec:"Infra",p:3640,c:-0.42,mcap:500400,pe:36.4,roe:15.6,roce:14.2,de:1.24,rg:17.8,dy:0.78,rsi:49.5},
+  {s:"SUNPHARMA",n:"Sun Pharma Inds",sec:"Pharma",p:1845,c:0.94,mcap:442600,pe:41.2,roe:16.8,roce:19.6,de:0.05,rg:13.8,dy:0.74,rsi:62.0},
+  {s:"TATAMOTORS",n:"Tata Motors Ltd",sec:"Auto",p:865,c:-1.18,mcap:318400,pe:9.6,roe:32.4,roce:19.8,de:0.96,rg:19.8,dy:0.70,rsi:39.2},
+  {s:"HAL",n:"Hindustan Aeronautics",sec:"Infra",p:4240,c:2.15,mcap:283500,pe:34.6,roe:26.2,roce:34.8,de:0.0,rg:12.4,dy:0.82,rsi:65.4},
+  {s:"COALINDIA",n:"Coal India Ltd",sec:"Energy",p:448,c:0.65,mcap:276100,pe:7.8,roe:44.5,roce:58.2,de:0.09,rg:14.2,dy:5.75,rsi:52.8},
+  {s:"TRENT",n:"Trent Ltd",sec:"Consumer",p:6840,c:2.64,mcap:243100,pe:148.0,roe:31.4,roce:28.2,de:0.44,rg:48.6,dy:0.05,rsi:69.2},
+  {s:"ZOMATO",n:"Zomato Ltd",sec:"Consumer",p:268,c:-0.88,mcap:236800,pe:184.0,roe:3.8,roce:4.6,de:0.04,rg:52.4,dy:0.0,rsi:51.0},
+  {s:"DRREDDY",n:"Dr. Reddy's Labs",sec:"Pharma",p:1290,c:0.44,mcap:107600,pe:19.8,roe:19.4,roce:24.6,de:0.08,rg:14.2,dy:0.62,rsi:55.1},
+  {s:"PERSISTENT",n:"Persistent Systems",sec:"IT Services",p:5420,c:1.92,mcap:83500,pe:58.2,roe:25.1,roce:31.4,de:0.05,rg:29.4,dy:0.55,rsi:64.0},
+  {s:"CDSL",n:"CDSL India Ltd",sec:"Financials",p:1640,c:3.12,mcap:34280,pe:62.8,roe:29.4,roce:39.2,de:0.0,rg:29.2,dy:0.72,rsi:67.3}
+];
+const INDICES = [
+  {name:"NIFTY 50",val:"24,682.40",chg:"+0.61%",pos:true},
+  {name:"BSE SENSEX",val:"81,492.15",chg:"+0.57%",pos:true},
+  {name:"BANK NIFTY",val:"52,840.80",chg:"+0.56%",pos:true},
+  {name:"NIFTY NEXT 50",val:"71,240.30",chg:"-0.26%",pos:false}
+];
+const PRESETS = [
+  ["Quality", "MarketCap > 10000 Cr AND ROCE > 20 AND DebtToEquity < 0.5"],
+  ["Classic Value", "PE < 20 AND ROE > 15 AND DebtToEquity < 0.8"],
+  ["Dividend Yield", "DividendYield > 2.0 AND DebtToEquity < 0.5"],
+  ["High Growth", "RevenueGrowth3Y > 15 AND ROCE > 15"],
+  ["RSI Pullback", "RSI14 < 50 AND DebtToEquity < 1.0"]
+];
+let themes = ["dark","amoled","light"], themeIdx = 0;
+let inds = { sma20: true, ema20: false, bb: false };
+let paperCash = 1000000;
+
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % themes.length;
+  const t = themes[themeIdx];
+  document.documentElement.dataset.theme = t === "dark" ? "" : t;
+  document.getElementById("themeBtn").textContent = "Theme: " + t.charAt(0).toUpperCase() + t.slice(1);
+  drawChart();
+}
+function switchTab(id) {
+  document.querySelectorAll("main > section").forEach(s => s.classList.add("hidden"));
+  document.getElementById("tab-" + id).classList.remove("hidden");
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
+  if (id === "chart") drawChart();
+}
+function openStock(sym) {
+  document.getElementById("chartSym").value = sym;
+  switchTab("chart");
+}
+function renderDashboard() {
+  document.getElementById("indicesGrid").innerHTML = INDICES.map(i =>
+    `<div class="card"><div class="dim">${i.name}</div><div class="big">${i.val}</div><span class="pill ${i.pos?'pill-pos':'pill-neg'}">${i.chg}</span></div>`
+  ).join("");
+  document.getElementById("advCount").textContent = STOCKS.filter(x => x.c > 0).length;
+  document.getElementById("decCount").textContent = STOCKS.filter(x => x.c < 0).length;
+  document.getElementById("moversBody").innerHTML = STOCKS.slice(0, 12).map(x =>
+    `<tr class="click-row" onclick="openStock('${x.s}')"><td><b>${x.s}</b></td><td>${x.n}</td><td class="muted">${x.sec}</td><td>₹${x.p.toLocaleString('en-IN')}</td><td><span class="pill ${x.c>=0?'pill-pos':'pill-neg'}">${x.c>=0?'+':''}${x.c.toFixed(2)}%</span></td><td>₹${(x.mcap/100000).toFixed(2)}L Cr</td><td>${x.pe}</td><td>${x.roce}%</td></tr>`
+  ).join("");
+  document.getElementById("heatmapGrid").innerHTML = STOCKS.map(x => {
+    const a = Math.min(0.92, 0.35 + Math.abs(x.c) * 0.25);
+    const bg = x.c >= 0 ? `rgba(16,130,90,${a})` : `rgba(185,35,35,${a})`;
+    return `<div class="tile" style="background:${bg}" onclick="openStock('${x.s}')"><b>${x.s}</b><span>${x.c>=0?'+':''}${x.c.toFixed(2)}%</span><span style="font-size:9px;opacity:.75">${x.sec}</span></div>`;
+  }).join("");
+  document.getElementById("chartSym").innerHTML = STOCKS.map(x => `<option value="${x.s}">${x.s}</option>`).join("");
+  document.getElementById("ptSym").innerHTML = STOCKS.map(x => `<option value="${x.s}">${x.s} (₹${x.p})</option>`).join("");
+  document.getElementById("presetChips").innerHTML = PRESETS.map(([name, expr]) =>
+    `<span class="chip" onclick="document.getElementById('scrInput').value='${expr}';runScreenerUI()">${name}</span>`
+  ).join("");
+  runScreenerUI();
+}
+function runScreenerUI() {
+  const raw = document.getElementById("scrInput").value.trim();
+  const fieldMap = { marketcap:"mcap", price:"p", changepct:"c", pe:"pe", roe:"roe", roce:"roce", debttoequity:"de", revenuegrowth3y:"rg", dividendyield:"dy", rsi14:"rsi" };
+  try {
+    const parts = raw.split(/\s+AND\s+/i);
+    const tests = parts.map(part => {
+      const m = part.match(/^([A-Za-z0-9_]+)\s*(>=|<=|>|<|=)\s*(-?\d+(?:\.\d+)?)\s*(Cr|%)?$/i);
+      if (!m) throw new Error("Could not parse clause: " + part);
+      const k = fieldMap[m[1].toLowerCase()];
+      if (!k) throw new Error("Unknown metric: " + m[1]);
+      return { k, op: m[2], v: parseFloat(m[3]) };
+    });
+    const matches = STOCKS.filter(s => tests.every(t => {
+      const x = s[t.k];
+      if (t.op === ">") return x > t.v;
+      if (t.op === ">=") return x >= t.v;
+      if (t.op === "<") return x < t.v;
+      if (t.op === "<=") return x <= t.v;
+      return Math.abs(x - t.v) < 0.01;
+    }));
+    document.getElementById("scrStatus").textContent = `✓ Valid AST · ${matches.length} matches`;
+    document.getElementById("scrBody").innerHTML = matches.map(x =>
+      `<tr class="click-row" onclick="openStock('${x.s}')"><td><b>${x.s}</b></td><td class="muted">${x.sec}</td><td>₹${x.p}</td><td class="${x.c>=0?'pos':'neg'}">${x.c>=0?'+':''}${x.c}%</td><td>${x.mcap.toLocaleString('en-IN')}</td><td>${x.pe}</td><td>${x.roe}%</td><td>${x.roce}%</td><td>${x.de}</td><td>${x.rsi}</td></tr>`
+    ).join("");
+  } catch (e) {
+    document.getElementById("scrStatus").textContent = "Error: " + e.message;
+  }
+}
+function toggleInd(k) {
+  inds[k] = !inds[k];
+  document.getElementById("ind" + k.charAt(0).toUpperCase() + k.slice(1)).classList.toggle("on", inds[k]);
+  drawChart();
+}
+function genBars(sym, basePrice) {
+  let seed = sym.split("").reduce((a, c) => a * 31 + c.charCodeAt(0), 7) % 100000;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  const bars = []; let p = basePrice * 0.88;
+  for (let i = 0; i < 65; i++) {
+    const o = p; const c = Math.max(10, o * (1 + (rnd() - 0.47) * 0.032));
+    const h = Math.max(o, c) * (1 + rnd() * 0.015);
+    const l = Math.min(o, c) * (1 - rnd() * 0.015);
+    bars.push({ o, h, l, c }); p = c;
+  }
+  return bars;
+}
+function drawChart() {
+  const sym = document.getElementById("chartSym").value || "INFY";
+  const st = STOCKS.find(x => x.s === sym) || STOCKS[0];
+  document.getElementById("chartTitle").textContent = `${st.s} — ${st.n}`;
+  document.getElementById("chartSub").textContent = `NSE · ${st.sec} · P/E ${st.pe} · ROCE ${st.roce}% · DEMO OHLCV`;
+  const cv = document.getElementById("priceCanvas");
+  const ctx = cv.getContext("2d");
+  const bars = genBars(sym, st.p);
+  const w = cv.width, h = cv.height, pad = 28;
+  const minP = Math.min(...bars.map(b => b.l)) * 0.99;
+  const maxP = Math.max(...bars.map(b => b.h)) * 1.01;
+  const yOf = v => pad + (1 - (v - minP) / (maxP - minP)) * (h - pad * 2);
+  ctx.clearRect(0, 0, w, h);
+  ctx.strokeStyle = "rgba(100,116,139,0.22)"; ctx.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) { const y = pad + (h - pad*2) * i / 4; ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w-58,y); ctx.stroke(); }
+  const slot = (w - 64) / bars.length;
+  bars.forEach((b, i) => {
+    const x = i * slot + slot / 2;
+    const bull = b.c >= b.o;
+    ctx.strokeStyle = ctx.fillStyle = bull ? "#16c784" : "#ef4444";
+    ctx.beginPath(); ctx.moveTo(x, yOf(b.h)); ctx.lineTo(x, yOf(b.l)); ctx.stroke();
+    const top = yOf(Math.max(b.o, b.c)), bot = yOf(Math.min(b.o, b.c));
+    ctx.fillRect(x - slot * 0.3, top, slot * 0.6, Math.max(2, bot - top));
+  });
+  if (inds.sma20) {
+    ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2; ctx.beginPath();
+    bars.forEach((b, i) => {
+      if (i < 19) return;
+      const avg = bars.slice(i-19, i+1).reduce((a,x)=>a+x.c,0)/20;
+      const x = i*slot+slot/2; if (i===19) ctx.moveTo(x,yOf(avg)); else ctx.lineTo(x,yOf(avg));
+    }); ctx.stroke();
+  }
+  if (inds.ema20) {
+    ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 2; ctx.beginPath();
+    let e = bars[0].c; const k = 2/21;
+    bars.forEach((b, i) => { e = b.c*k + e*(1-k); const x = i*slot+slot/2; if(i===0) ctx.moveTo(x,yOf(e)); else ctx.lineTo(x,yOf(e)); }); ctx.stroke();
+  }
+  if (inds.bb) {
+    ctx.strokeStyle = "rgba(168,85,247,0.7)"; ctx.lineWidth = 1.4;
+    [2, -2].forEach(m => {
+      ctx.beginPath();
+      bars.forEach((b, i) => {
+        if (i < 19) return;
+        const sl = bars.slice(i-19, i+1).map(x=>x.c);
+        const avg = sl.reduce((a,x)=>a+x,0)/20;
+        const std = Math.sqrt(sl.reduce((a,x)=>a+(x-avg)**2,0)/20);
+        const x = i*slot+slot/2; if (i===19) ctx.moveTo(x,yOf(avg+m*std)); else ctx.lineTo(x,yOf(avg+m*std));
+      }); ctx.stroke();
+    });
+  }
+  ctx.fillStyle = "#8e9db5"; ctx.font = "11px sans-serif";
+  for (let i = 0; i <= 4; i++) {
+    const val = maxP - (maxP - minP) * i / 4;
+    ctx.fillText("₹" + Math.round(val), w - 54, pad + (h - pad*2)*i/4 + 4);
+  }
+  cv.onmousemove = ev => {
+    const rect = cv.getBoundingClientRect();
+    const idx = Math.min(bars.length-1, Math.max(0, Math.floor(((ev.clientX - rect.left) / rect.width * w) / slot)));
+    const b = bars[idx];
+    document.getElementById("chartHud").textContent = `${sym} Bar #${idx+1} · O: ₹${b.o.toFixed(1)}  H: ₹${b.h.toFixed(1)}  L: ₹${b.l.toFixed(1)}  C: ₹${b.c.toFixed(1)}`;
+  };
+}
+function placePaper(side) {
+  const sym = document.getElementById("ptSym").value;
+  const qty = Math.max(1, parseInt(document.getElementById("ptQty").value || "1", 10));
+  const st = STOCKS.find(x => x.s === sym);
+  const fee = Math.min(20, st.p * qty * 0.0005);
+  const total = st.p * qty + (side === "BUY" ? fee : -fee);
+  if (side === "BUY" && paperCash < total) {
+    document.getElementById("ptLog").textContent = "Insufficient virtual cash for this order.";
+    return;
+  }
+  paperCash = side === "BUY" ? paperCash - total : paperCash + total;
+  document.getElementById("ptCash").textContent = "₹" + paperCash.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  document.getElementById("ptLog").textContent = `PAPER ${side} FILLED: ${qty} ${sym} @ ₹${st.p} (virtual brokerage ₹${fee.toFixed(2)})`;
+}
+function quickAI(q) { document.getElementById("aiInput").value = q; askLensAI(); }
+function askLensAI() {
+  const q = document.getElementById("aiInput").value.toLowerCase();
+  let out = "";
+  if (q.includes("find") || q.includes("profit") || q.includes("low debt")) {
+    const expr = "MarketCap > 10000 Cr AND ROCE > 20 AND DebtToEquity < 0.5";
+    out = `Converted into validated AST query:\n${expr}\n\nMatches: TCS, INFY, ITC, HINDUNILVR, HAL, COALINDIA, TRENT, DRREDDY, PERSISTENT, CDSL\n\nSources: StockLens Screener AST Engine · DEMO Universe\nDisclaimer: Educational screening only, not a buy/sell recommendation.`;
+  } else if (q.includes("compare") && q.includes("infy") && q.includes("tcs")) {
+    out = `INFY vs TCS (DEMO Snapshot):\n• Price: ₹1,785 (+1.45%) vs ₹4,120 (+1.12%)\n• P/E: 27.4x vs 31.2x\n• ROE: 31.8% vs 48.2% | ROCE: 38.4% vs 56.5%\n• Debt/Equity: 0.09 vs 0.06 | Div Yield: 2.35% vs 1.48%\n\nNo single ratio determines the best investment.`;
+  } else if (q.includes("roce")) {
+    out = `ROCE vs ROE:\n• ROCE = EBIT / Capital Employed (ignores debt distortion).\n• ROE = Net Profit / Equity (can be boosted by leverage).\n• DuPont: ROE = Net Margin × Asset Turnover × Equity Multiplier.`;
+  } else {
+    out = `Try: "Find companies with strong profitability, low debt, and growth", "Compare INFY and TCS", or "Explain ROCE vs ROE".`;
+  }
+  document.getElementById("aiOut").textContent = out;
+}
+renderDashboard();
+</script>
+</body>
+</html>
