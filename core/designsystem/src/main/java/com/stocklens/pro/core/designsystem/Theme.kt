@@ -1,5 +1,6 @@
 package com.stocklens.pro.core.designsystem
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
@@ -41,43 +42,43 @@ data class StockLensColors(
 )
 
 val DarkStockLensColors = StockLensColors(
-    background = Color(0xFF090D14),
-    surface = Color(0xFF101722),
-    surfaceElevated = Color(0xFF172132),
-    surfaceMuted = Color(0xFF1E293B),
-    border = Color(0xFF223047),
-    primary = Color(0xFF10B981),
-    primaryMuted = Color(0x1F10B981),
-    positive = Color(0xFF16C784),
-    positiveBg = Color(0x1F16C784),
-    negative = Color(0xFFEF4444),
-    negativeBg = Color(0x1FEF4444),
-    warning = Color(0xFFF59E0B),
-    warningBg = Color(0x1FF59E0B),
+    background = Color(0xFF090E17),
+    surface = Color(0xFF111827),
+    surfaceElevated = Color(0xFF192233),
+    surfaceMuted = Color(0xFF1F2937),
+    border = Color(0xFF263244),
+    primary = Color(0xFF38D9A9),
+    primaryMuted = Color(0x1F38D9A9),
+    positive = Color(0xFF22C55E),
+    positiveBg = Color(0x1F22C55E),
+    negative = Color(0xFFF87171),
+    negativeBg = Color(0x1FF87171),
+    warning = Color(0xFFFBBF24),
+    warningBg = Color(0x1FFBBF24),
     info = Color(0xFF38BDF8),
     textPrimary = Color(0xFFF1F5F9),
-    textSecondary = Color(0xFFA8B6C8),
-    textMuted = Color(0xFF6B7C93),
+    textSecondary = Color(0xFF94A3B8),
+    textMuted = Color(0xFF64748B),
     isDark = true
 )
 
 val AmoledStockLensColors = DarkStockLensColors.copy(
     background = Color(0xFF000000),
-    surface = Color(0xFF090C10),
-    surfaceElevated = Color(0xFF11161E),
-    border = Color(0xFF1E2530)
+    surface = Color(0xFF080C12),
+    surfaceElevated = Color(0xFF111722),
+    border = Color(0xFF1E293B)
 )
 
 val LightStockLensColors = StockLensColors(
-    background = Color(0xFFF3F6FA),
+    background = Color(0xFFF6F8FB),
     surface = Color(0xFFFFFFFF),
-    surfaceElevated = Color(0xFFF8FAFC),
-    surfaceMuted = Color(0xFFE9EEF5),
-    border = Color(0xFFD9E2EC),
+    surfaceElevated = Color(0xFFF1F5F9),
+    surfaceMuted = Color(0xFFE2E8F0),
+    border = Color(0xFFD5DEE9),
     primary = Color(0xFF059669),
     primaryMuted = Color(0x1A059669),
-    positive = Color(0xFF059669),
-    positiveBg = Color(0x1A059669),
+    positive = Color(0xFF16A34A),
+    positiveBg = Color(0x1A16A34A),
     negative = Color(0xFFDC2626),
     negativeBg = Color(0x1ADC2626),
     warning = Color(0xFFD97706),
@@ -175,7 +176,9 @@ fun StockLensTheme(
     themeMode: ThemeMode = ThemeMode.DARK,
     content: @Composable () -> Unit
 ) {
+    val systemDark = isSystemInDarkTheme()
     val palette = when (themeMode) {
+        ThemeMode.SYSTEM -> if (systemDark) DarkStockLensColors else LightStockLensColors
         ThemeMode.DARK -> DarkStockLensColors
         ThemeMode.AMOLED -> AmoledStockLensColors
         ThemeMode.LIGHT -> LightStockLensColors

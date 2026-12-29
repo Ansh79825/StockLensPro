@@ -27,7 +27,7 @@ import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.NotificationsActive
 import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.CompareArrows
+import androidx.compose.material.icons.automirrored.rounded.CompareArrows
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.material3.Button
@@ -61,6 +61,7 @@ import com.stocklens.pro.core.designsystem.MetricCell
 import com.stocklens.pro.core.designsystem.PillFilterChip
 import com.stocklens.pro.core.designsystem.PriceChangePill
 import com.stocklens.pro.core.designsystem.SectionHeader
+import com.stocklens.pro.core.designsystem.StockLensRangeBar
 import com.stocklens.pro.core.designsystem.StockLensUi
 import com.stocklens.pro.core.designsystem.TabularNumberStyle
 import com.stocklens.pro.core.designsystem.TerminalCard
@@ -182,7 +183,7 @@ fun StockDetailsScreen(
                     Icon(Icons.Outlined.NotificationsActive, "Quick Alert", tint = c.textPrimary)
                 }
                 IconButton(onClick = { onCompareClick(s.symbol) }) {
-                    Icon(Icons.Rounded.CompareArrows, "Compare", tint = c.textPrimary)
+                    Icon(Icons.AutoMirrored.Rounded.CompareArrows, "Compare", tint = c.textPrimary)
                 }
             }
             if (alertBanner) {
@@ -208,16 +209,7 @@ fun StockDetailsScreen(
                     }
                 }
                 Spacer(Modifier.height(10.dp))
-                // 52W Range Bar
-                val rangePct = ((s.price - s.low52W) / (s.high52W - s.low52W).coerceAtLeast(1.0)).coerceIn(0.0, 1.0).toFloat()
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text("52W L: ${Formatters.formatPrice(s.low52W)}", style = MaterialTheme.typography.labelSmall.merge(TabularNumberStyle), color = c.textMuted)
-                    Text("52W H: ${Formatters.formatPrice(s.high52W)}", style = MaterialTheme.typography.labelSmall.merge(TabularNumberStyle), color = c.textMuted)
-                }
-                Spacer(Modifier.height(4.dp))
-                Box(Modifier.fillMaxWidth().height(5.dp).clip(RoundedCornerShape(3.dp)).background(c.surfaceMuted)) {
-                    Box(Modifier.fillMaxWidth(rangePct).height(5.dp).clip(RoundedCornerShape(3.dp)).background(c.primary))
-                }
+                StockLensRangeBar(low = s.low52W, high = s.high52W, current = s.price)
             }
         }
 

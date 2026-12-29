@@ -36,6 +36,7 @@ class UserPreferencesDataSource @Inject constructor(
         val USER_EMAIL = stringPreferencesKey("user_email")
         val IS_GUEST = booleanPreferencesKey("is_guest")
         val HAPTICS = booleanPreferencesKey("haptics")
+        val PRIVACY_MODE = booleanPreferencesKey("privacy_mode")
         val PAPER_CASH = doublePreferencesKey("paper_cash")
         val PAPER_REALIZED_PNL = doublePreferencesKey("paper_realized_pnl")
         val PAPER_FEES = doublePreferencesKey("paper_fees")
@@ -69,7 +70,8 @@ class UserPreferencesDataSource @Inject constructor(
             apiBaseUrl = prefs[Keys.API_BASE_URL] ?: "http://10.0.2.2:8000/api/v1/",
             userEmail = prefs[Keys.USER_EMAIL],
             isGuest = prefs[Keys.IS_GUEST] ?: true,
-            hapticsEnabled = prefs[Keys.HAPTICS] ?: true
+            hapticsEnabled = prefs[Keys.HAPTICS] ?: true,
+            privacyMode = prefs[Keys.PRIVACY_MODE] ?: false
         )
     }
 
@@ -118,6 +120,10 @@ class UserPreferencesDataSource @Inject constructor(
 
     suspend fun setHaptics(enabled: Boolean) {
         context.dataStore.edit { it[Keys.HAPTICS] = enabled }
+    }
+
+    suspend fun setPrivacyMode(enabled: Boolean) {
+        context.dataStore.edit { it[Keys.PRIVACY_MODE] = enabled }
     }
 
     suspend fun setApiBaseUrl(url: String) {

@@ -48,6 +48,8 @@ import com.stocklens.pro.core.designsystem.MetricCell
 import com.stocklens.pro.core.designsystem.PillFilterChip
 import com.stocklens.pro.core.designsystem.PriceChangePill
 import com.stocklens.pro.core.designsystem.SectionHeader
+import com.stocklens.pro.core.designsystem.StockLensHairlineDivider
+import com.stocklens.pro.core.designsystem.StockLensPrivacyToggle
 import com.stocklens.pro.core.designsystem.StockLensUi
 import com.stocklens.pro.core.designsystem.TabularNumberStyle
 import com.stocklens.pro.core.designsystem.TerminalCard
@@ -67,23 +69,29 @@ data class PortfolioUiState(
     val portfolioId: String = "pf_main",
     val portfolioName: String = "Core Equity Research",
     val transactions: List<PortfolioTransaction> = emptyList(),
-    val analytics: PortfolioAnalyticsSummary? = null
+    val analytics: PortfolioAnalyticsSummary? = null,
+    val privacyMode: Boolean = false
 )
 
 @HiltViewModel
 class PortfolioViewModel @Inject constructor(
     private val repo: StockLensRepository
 ) : ViewModel() {
-    val uiState = combine(repo.portfolios, repo.portfolioTransactions) { pfs, txs ->
+    val uiState = combine(repo.portfolios, repo.portfolioTransactions, repo.userPreferences) { pfs, txs, prefs ->
         val active = pfs.firstOrNull()
         val pfTxs = if (active != null) txs.filter { it.portfolioId == active.id } else txs
         PortfolioUiState(
             portfolioId = active?.id ?: "pf_main",
             portfolioName = active?.name ?: "Core Equity Research",
             transactions = pfTxs,
-            analytics = repo.calculatePortfolio(pfTxs)
+            analytics = repo.calculatePortfolio(pfTxs),
+            privacyMode = prefs.privacyMode
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), PortfolioUiState())
+
+    fun togglePrivacy() {
+        viewModelScope.launch { repo.setPrivacyMode(!uiState.value.privacyMode) }
+    }
 
     fun addTx(symbol: String, type: TransactionType, qty: String, price: String, note: String) {
         val q = qty.toBigDecimalOrNull() ?: return
@@ -155,6 +163,10 @@ fun PortfolioScreen(
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     DataModeBadge(DataMode.DEMO)
+                    StockLensPrivacyToggle(
+                        privacyEnabled = state.privacyMode,
+                        onToggle = { viewModel.togglePrivacy() }
+                    )
                     IconButton(onClick = {
                         val send = Intent(Intent.ACTION_SEND).apply {
                             type = "text/plain"
@@ -169,26 +181,30 @@ fun PortfolioScreen(
         }
 
         state.analytics?.let { a ->
+            val hide = state.privacyMode
+            fun mask(text: String) = if (hide) "₹••••••" else text
             item {
                 TerminalCard {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                         Column {
                             Text("Current Portfolio Value", style = MaterialTheme.typography.labelSmall, color = c.textMuted)
-                            Text(Formatters.formatBigDecimalInr(a.currentValue), style = MaterialTheme.typography.headlineLarge.merge(TabularNumberStyle), color = c.textPrimary)
+                            Text(mask(Formatters.formatBigDecimalInr(a.currentValue)), style = MaterialTheme.typography.headlineLarge.merge(TabularNumberStyle), color = c.textPrimary)
                         }
                         PriceChangePill(a.absoluteReturnPct)
                     }
                     Spacer(Modifier.height(10.dp))
+                    StockLensHairlineDivider()
+                    Spacer(Modifier.height(10.dp))
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        MetricCell("Invested", Formatters.formatBigDecimalInr(a.investedCapital))
-                        MetricCell("Unrealized", Formatters.formatBigDecimalInr(a.totalUnrealizedPnl), valueColor = if (a.totalUnrealizedPnl.toDouble() >= 0) c.positive else c.negative)
+                        MetricCell("Invested", mask(Formatters.formatBigDecimalInr(a.investedCapital)))
+                        MetricCell("Unrealized", mask(Formatters.formatBigDecimalInr(a.totalUnrealizedPnl)), valueColor = if (a.totalUnrealizedPnl.toDouble() >= 0) c.positive else c.negative)
                         MetricCell("XIRR", Formatters.formatPercent(a.xirrPct))
                     }
                     Spacer(Modifier.height(8.dp))
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        MetricCell("Daily P&L", Formatters.formatBigDecimalInr(a.dailyPnl), valueColor = if (a.dailyPnl.toDouble() >= 0) c.positive else c.negative)
-                        MetricCell("Dividends", Formatters.formatBigDecimalInr(a.totalDividends))
-                        MetricCell("Realized", Formatters.formatBigDecimalInr(a.totalRealizedPnl))
+                        MetricCell("Daily P&L", mask(Formatters.formatBigDecimalInr(a.dailyPnl)), valueColor = if (a.dailyPnl.toDouble() >= 0) c.positive else c.negative)
+                        MetricCell("Dividends", mask(Formatters.formatBigDecimalInr(a.totalDividends)))
+                        MetricCell("Realized", mask(Formatters.formatBigDecimalInr(a.totalRealizedPnl)))
                     }
                 }
             }

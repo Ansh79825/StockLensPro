@@ -144,6 +144,7 @@ class StockLensRepository @Inject constructor(
     suspend fun setDefaultChartType(type: ChartType) = prefs.setDefaultChartType(type)
     suspend fun setDefaultIndicators(set: Set<IndicatorType>) = prefs.setDefaultIndicators(set)
     suspend fun setHaptics(enabled: Boolean) = prefs.setHaptics(enabled)
+    suspend fun setPrivacyMode(enabled: Boolean) = prefs.setPrivacyMode(enabled)
     suspend fun setApiBaseUrl(url: String) = prefs.setApiBaseUrl(url)
     suspend fun signInDemoEmail(email: String) = prefs.setAuthSession(email.trim(), false)
     suspend fun continueAsGuest() = prefs.setAuthSession(null, true)

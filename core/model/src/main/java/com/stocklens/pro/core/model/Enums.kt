@@ -22,9 +22,10 @@ enum class MarketSessionStatus(val label: String) {
 }
 
 enum class ThemeMode(val label: String) {
-    DARK("Premium Dark"),
-    AMOLED("AMOLED Black"),
-    LIGHT("Clean Light")
+    SYSTEM("System"),
+    DARK("Dark"),
+    AMOLED("AMOLED"),
+    LIGHT("Light")
 }
 
 enum class ChartType(val label: String) {

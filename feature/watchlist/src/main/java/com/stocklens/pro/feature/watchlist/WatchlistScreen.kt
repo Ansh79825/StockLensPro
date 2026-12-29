@@ -29,12 +29,18 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -100,6 +106,8 @@ fun WatchlistScreen(
     var addSym by remember { mutableStateOf("") }
     var addTag by remember { mutableStateOf("Focus") }
 
+    val snackbarHost = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
     val activeWl = state.watchlists.find { it.id == selectedWlId } ?: state.watchlists.firstOrNull()
 
     if (showCreate) {
@@ -146,8 +154,12 @@ fun WatchlistScreen(
         )
     }
 
+    Scaffold(
+        containerColor = c.background,
+        snackbarHost = { SnackbarHost(snackbarHost) }
+    ) { innerPad ->
     LazyColumn(
-        modifier = Modifier.fillMaxSize().background(c.background),
+        modifier = Modifier.fillMaxSize().background(c.background).padding(innerPad),
         contentPadding = PaddingValues(14.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
@@ -212,11 +224,27 @@ fun WatchlistScreen(
                         onClick = { onStockClick(stock.symbol) },
                         onUp = { viewModel.move(activeWl.id, stock.symbol, -1) },
                         onDown = { viewModel.move(activeWl.id, stock.symbol, 1) },
-                        onDelete = { viewModel.removeSymbol(activeWl.id, stock.symbol) }
+                        onDelete = {
+                            val removedSym = stock.symbol
+                            val removedTag = item.tag
+                            val wlId = activeWl.id
+                            viewModel.removeSymbol(wlId, removedSym)
+                            scope.launch {
+                                val res = snackbarHost.showSnackbar(
+                                    message = "Removed $removedSym from ${activeWl.name}",
+                                    actionLabel = "Undo",
+                                    duration = SnackbarDuration.Short
+                                )
+                                if (res == SnackbarResult.ActionPerformed) {
+                                    viewModel.addSymbol(wlId, removedSym, removedTag)
+                                }
+                            }
+                        }
                     )
                 }
             }
         }
+    }
     }
 }
 

@@ -27,7 +27,7 @@ import androidx.compose.material.icons.outlined.NotificationsActive
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Timeline
-import androidx.compose.material.icons.rounded.CompareArrows
+import androidx.compose.material.icons.automirrored.rounded.CompareArrows
 import androidx.compose.material.icons.rounded.Newspaper
 import androidx.compose.material.icons.rounded.School
 import androidx.compose.material3.Icon
@@ -61,6 +61,8 @@ import com.stocklens.pro.core.designsystem.PillFilterChip
 import com.stocklens.pro.core.designsystem.PriceChangePill
 import com.stocklens.pro.core.designsystem.SectionHeader
 import com.stocklens.pro.core.designsystem.SparklineCanvas
+import com.stocklens.pro.core.designsystem.StockLensHairlineDivider
+import com.stocklens.pro.core.designsystem.StockLensSearchTriggerBar
 import com.stocklens.pro.core.designsystem.StockLensUi
 import com.stocklens.pro.core.designsystem.TabularNumberStyle
 import com.stocklens.pro.core.designsystem.TerminalCard
@@ -170,35 +172,47 @@ fun DashboardScreen(
         contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        // Header Bar
+        // Header Bar with Personalized Time-of-Day Greeting
         item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text("StockLens Pro", style = MaterialTheme.typography.headlineMedium, color = c.textPrimary)
-                        DataModeBadge(state.dataMode)
+            val greeting = remember {
+                val hr = java.time.LocalTime.now(java.time.ZoneId.of("Asia/Kolkata")).hour
+                when (hr) {
+                    in 5..11 -> "Good morning"
+                    in 12..16 -> "Good afternoon"
+                    else -> "Good evening"
+                }
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column {
+                        Text(greeting, style = MaterialTheme.typography.labelMedium, color = c.textMuted)
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text("StockLens Pro", style = MaterialTheme.typography.headlineMedium, color = c.textPrimary)
+                            DataModeBadge(state.dataMode)
+                        }
+                        Spacer(Modifier.height(3.dp))
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            MarketSessionChip(state.session)
+                            Text("NSE · BSE · Global", style = MaterialTheme.typography.labelSmall, color = c.textMuted)
+                        }
                     }
-                    Spacer(Modifier.height(3.dp))
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        MarketSessionChip(state.session)
-                        Text("NSE · BSE · Global", style = MaterialTheme.typography.labelSmall, color = c.textMuted)
+                    Row {
+                        IconButton(onClick = { onNavigateRoute("alerts") }) {
+                            Icon(Icons.Outlined.NotificationsActive, contentDescription = "Alerts", tint = c.textPrimary)
+                        }
+                        IconButton(onClick = onSettingsClick) {
+                            Icon(Icons.Outlined.Settings, contentDescription = "Settings", tint = c.textPrimary)
+                        }
                     }
                 }
-                Row {
-                    IconButton(onClick = onSearchClick) {
-                        Icon(Icons.Outlined.Search, contentDescription = "Search stocks", tint = c.textPrimary)
-                    }
-                    IconButton(onClick = { onNavigateRoute("alerts") }) {
-                        Icon(Icons.Outlined.NotificationsActive, contentDescription = "Alerts", tint = c.textPrimary)
-                    }
-                    IconButton(onClick = onSettingsClick) {
-                        Icon(Icons.Outlined.Settings, contentDescription = "Settings", tint = c.textPrimary)
-                    }
-                }
+                StockLensSearchTriggerBar(
+                    placeholder = "Search symbol, company, ISIN, sector…",
+                    onClick = onSearchClick
+                )
             }
         }
 
@@ -213,7 +227,7 @@ fun DashboardScreen(
                 QuickToolChip("Lens AI", Icons.Outlined.AutoAwesome) { onNavigateRoute("research") }
                 QuickToolChip("Backtest", Icons.Outlined.Timeline) { onNavigateRoute("backtesting") }
                 QuickToolChip("Paper Trade", Icons.Rounded.School) { onNavigateRoute("papertrading") }
-                QuickToolChip("Compare", Icons.Rounded.CompareArrows) { onNavigateRoute("comparison") }
+                QuickToolChip("Compare", Icons.AutoMirrored.Rounded.CompareArrows) { onNavigateRoute("comparison") }
                 QuickToolChip("News", Icons.Rounded.Newspaper) { onNavigateRoute("news") }
             }
         }

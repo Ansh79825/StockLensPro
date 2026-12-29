@@ -37,6 +37,9 @@ import androidx.lifecycle.viewModelScope
 import com.stocklens.pro.core.data.StockLensRepository
 import com.stocklens.pro.core.designsystem.DataModeBadge
 import com.stocklens.pro.core.designsystem.PillFilterChip
+import com.stocklens.pro.core.designsystem.StockLensHairlineDivider
+import com.stocklens.pro.core.designsystem.StockLensPrivacyToggle
+import com.stocklens.pro.core.designsystem.StockLensThemePreviewCard
 import com.stocklens.pro.core.designsystem.StockLensUi
 import com.stocklens.pro.core.designsystem.TerminalCard
 import com.stocklens.pro.core.model.ThemeMode
@@ -55,6 +58,7 @@ class SettingsViewModel @Inject constructor(
     fun setTheme(m: ThemeMode) { viewModelScope.launch { repo.setThemeMode(m) } }
     fun setHaptics(e: Boolean) { viewModelScope.launch { repo.setHaptics(e) } }
     fun toggleSection(id: String) { viewModelScope.launch { repo.toggleDashboardSection(id) } }
+    fun setPrivacyMode(e: Boolean) { viewModelScope.launch { repo.setPrivacyMode(e) } }
     fun saveApiUrl(url: String) { viewModelScope.launch { repo.setApiBaseUrl(url) } }
     fun signInEmail(email: String) { viewModelScope.launch { repo.signInDemoEmail(email) } }
     fun continueGuest() { viewModelScope.launch { repo.continueAsGuest() } }
@@ -85,11 +89,31 @@ fun SettingsScreen(
         item {
             TerminalCard {
                 Text("Appearance Theme", style = MaterialTheme.typography.titleMedium, color = c.textPrimary)
-                Spacer(Modifier.height(8.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Spacer(Modifier.height(10.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
                     ThemeMode.entries.forEach { m ->
-                        PillFilterChip(m.label, prefs.themeMode == m, { viewModel.setTheme(m) })
+                        StockLensThemePreviewCard(
+                            mode = m,
+                            selected = prefs.themeMode == m,
+                            onClick = { viewModel.setTheme(m) },
+                            modifier = Modifier.weight(1f)
+                        )
                     }
+                }
+            }
+        }
+
+        item {
+            TerminalCard {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Portfolio Privacy Mode", style = MaterialTheme.typography.titleMedium, color = c.textPrimary)
+                        Text("Mask monetary balances as ₹••••••", style = MaterialTheme.typography.labelSmall, color = c.textMuted)
+                    }
+                    Switch(checked = prefs.privacyMode, onCheckedChange = { viewModel.setPrivacyMode(it) })
                 }
             }
         }
@@ -172,7 +196,7 @@ fun SettingsScreen(
                 Text("About StockLens Pro", style = MaterialTheme.typography.titleMedium, color = c.textPrimary)
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    "Version 1.1.0 · Created by Ansh Gupta\nNative Kotlin + Jetpack Compose + Material 3 + Hilt + Room + Compose Canvas Charts.\n\nDisclaimer: StockLens Pro is an educational financial research & paper-trading platform. It is NOT a registered investment advisor or real-money brokerage.",
+                    "Version 2.0.0 · Created by Ansh Gupta\nNative Kotlin + Jetpack Compose + Material 3 + Hilt + Room + Compose Canvas Charts.\n\nDesign System v2: Refined dark/AMOLED/light/system themes, centralized motion tokens, adaptive tablet navigation & portfolio privacy mode.\n\nDisclaimer: StockLens Pro is an educational financial research & paper-trading platform. It is NOT a registered investment advisor or real-money brokerage.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = c.textSecondary
                 )

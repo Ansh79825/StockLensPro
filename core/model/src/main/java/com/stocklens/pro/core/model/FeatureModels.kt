@@ -302,7 +302,8 @@ data class UserPreferences(
     val userEmail: String? = null,
     val isGuest: Boolean = true,
     val hapticsEnabled: Boolean = true,
-    val offlineModeBannerEnabled: Boolean = true
+    val offlineModeBannerEnabled: Boolean = true,
+    val privacyMode: Boolean = false
 ) {
     companion object {
         val DEFAULT_DASHBOARD_SECTIONS = listOf(

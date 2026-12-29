@@ -37,6 +37,8 @@ import com.stocklens.pro.core.designsystem.MetricCell
 import com.stocklens.pro.core.designsystem.PillFilterChip
 import com.stocklens.pro.core.designsystem.PriceChangePill
 import com.stocklens.pro.core.designsystem.SectionHeader
+import com.stocklens.pro.core.designsystem.StockLensHairlineDivider
+import com.stocklens.pro.core.designsystem.StockLensSectorPerformanceRow
 import com.stocklens.pro.core.designsystem.StockLensUi
 import com.stocklens.pro.core.designsystem.TabularNumberStyle
 import com.stocklens.pro.core.designsystem.TerminalCard
@@ -116,7 +118,27 @@ fun MarketsScreen(
         }
 
         item {
-            SectionHeader("Sector Intelligence", subtitle = "Tap any sector chip above to zoom heatmap")
+            SectionHeader("Sector Rotation Bars", subtitle = "Tap any sector to zoom heatmap")
+        }
+
+        item {
+            val maxAbs = viewModel.sectors.maxOfOrNull { kotlin.math.abs(it.change1D) } ?: 1.0
+            TerminalCard(contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)) {
+                viewModel.sectors.forEachIndexed { i, sec ->
+                    StockLensSectorPerformanceRow(
+                        name = sec.name,
+                        changePct = sec.change1D,
+                        maxAbsChange = maxAbs,
+                        leadSymbol = sec.leadingSymbol,
+                        onClick = { selectedSector = if (selectedSector == sec.name) "ALL" else sec.name }
+                    )
+                    if (i < viewModel.sectors.lastIndex) StockLensHairlineDivider(alpha = 0.55f)
+                }
+            }
+        }
+
+        item {
+            SectionHeader("Sector Intelligence Details")
         }
 
         items(viewModel.sectors, key = { it.name }) { sec ->

@@ -67,6 +67,7 @@ import com.stocklens.pro.core.designsystem.EmptyStateView
 import com.stocklens.pro.core.designsystem.MetricCell
 import com.stocklens.pro.core.designsystem.PillFilterChip
 import com.stocklens.pro.core.designsystem.PriceChangePill
+import com.stocklens.pro.core.designsystem.StockLensAnimatedCount
 import com.stocklens.pro.core.designsystem.StockLensUi
 import com.stocklens.pro.core.designsystem.TabularNumberStyle
 import com.stocklens.pro.core.designsystem.TerminalCard
@@ -223,7 +224,10 @@ fun ScreenerScreen(
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                 Column {
                     Text("Stock Screener", style = MaterialTheme.typography.headlineMedium, color = c.textPrimary)
-                    Text("Safe AST query engine · ${state.matches.size} matches", style = MaterialTheme.typography.labelMedium, color = c.textMuted)
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                        Text("Safe AST query engine ·", style = MaterialTheme.typography.labelMedium, color = c.textMuted)
+                        StockLensAnimatedCount("${state.matches.size} matches")
+                    }
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     DataModeBadge(DataMode.DEMO)

@@ -6,18 +6,18 @@
 <title>StockLens Pro — Interactive Financial Intelligence Terminal</title>
 <style>
   :root {
-    --bg: #090d14;
-    --surface: #101722;
-    --elevated: #172132;
-    --border: #223047;
-    --primary: #10b981;
-    --primary-bg: rgba(16, 185, 129, 0.14);
-    --pos: #16c784;
-    --neg: #ef4444;
-    --warn: #f59e0b;
+    --bg: #090e17;
+    --surface: #111827;
+    --elevated: #192233;
+    --border: #263244;
+    --primary: #38d9a9;
+    --primary-bg: rgba(56, 217, 169, 0.14);
+    --pos: #22c55e;
+    --neg: #f87171;
+    --warn: #fbbf24;
     --info: #38bdf8;
     --text: #f1f5f9;
-    --muted: #8e9db5;
+    --muted: #94a3b8;
     --dim: #64748b;
   }
   [data-theme="amoled"] {
@@ -185,6 +185,7 @@
     </div>
   </div>
   <div class="actions">
+    <button class="btn" id="privacyBtn" onclick="togglePrivacy()">Privacy: Off</button>
     <button class="btn" id="themeBtn" onclick="cycleTheme()">Theme: Dark</button>
     <a class="btn btn-primary" href="https://github.com/Ansh79825/StockLensPro/releases/latest" target="_blank" rel="noopener">Download Android APK</a>
     <a class="btn" href="https://github.com/Ansh79825/StockLensPro" target="_blank" rel="noopener">GitHub Repo</a>
@@ -283,9 +284,9 @@
   <!-- PORTFOLIO -->
   <section id="tab-portfolio" class="hidden grid">
     <div class="grid grid-4">
-      <div class="card"><div class="dim">Current Value</div><div class="big">₹1,93,420.50</div></div>
-      <div class="card"><div class="dim">Invested Capital</div><div class="big">₹1,63,115.00</div></div>
-      <div class="card"><div class="dim">Unrealized P&L</div><div class="big pos">+₹30,305.50</div></div>
+      <div class="card"><div class="dim">Current Value</div><div class="big pf-money" data-val="₹1,93,420.50">₹1,93,420.50</div></div>
+      <div class="card"><div class="dim">Invested Capital</div><div class="big pf-money" data-val="₹1,63,115.00">₹1,63,115.00</div></div>
+      <div class="card"><div class="dim">Unrealized P&L</div><div class="big pos pf-money" data-val="+₹30,305.50">+₹30,305.50</div></div>
       <div class="card"><div class="dim">Est. XIRR (Demo)</div><div class="big pos">+24.6%</div></div>
     </div>
     <div class="card">
@@ -377,6 +378,15 @@ const PRESETS = [
 let themes = ["dark","amoled","light"], themeIdx = 0;
 let inds = { sma20: true, ema20: false, bb: false };
 let paperCash = 1000000;
+let privacyOn = false;
+
+function togglePrivacy() {
+  privacyOn = !privacyOn;
+  document.getElementById("privacyBtn").textContent = "Privacy: " + (privacyOn ? "On" : "Off");
+  document.querySelectorAll(".pf-money").forEach(el => {
+    el.textContent = privacyOn ? "₹••••••" : el.dataset.val;
+  });
+}
 
 function cycleTheme() {
   themeIdx = (themeIdx + 1) % themes.length;
