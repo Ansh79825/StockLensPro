@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>StockLens Pro — Complete Hinglish Explanation Guide</title>
+<style>
+  @page {
+    size: A4;
+    margin: 10mm 12mm 13mm 12mm;
+    @top-left { content: none; }
+    @top-center { content: none; }
+    @top-right { content: none; }
+    @bottom-left {
+      content: "StockLens Pro — Hinglish Guide (Created by Ansh Gupta)";
+      font-size: 8px;
+      color: #64748b;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-size: 8px;
+      color: #64748b;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+  }
+  @page :first {
+    margin: 0;
+    @bottom-left { content: none; }
+    @bottom-right { content: none; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", "Nirmala UI", Arial, sans-serif;
+    color: #0f172a;
+    background: #ffffff;
+    font-size: 8.35pt;
+    line-height: 1.33;
+  }
+
+  /* Cover Page */
+  .cover {
+    width: 210mm;
+    height: 297mm;
+    background: linear-gradient(155deg, #060b14 0%, #0b1628 52%, #072227 100%);
+    color: #f8fafc;
+    padding: 26mm 22mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::after {
+    content: "";
+    position: absolute;
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(16,185,129,0.22) 0%, rgba(16,185,129,0) 70%);
+    top: -60px; right: -60px;
+  }
+  .cover-badge {
+    display: inline-block;
+    border: 1px solid rgba(16,185,129,0.55);
+    background: rgba(16,185,129,0.14);
+    color: #34d399;
+    font-size: 9pt;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+  .cover-logo {
+    width: 82px; height: 82px;
+    border-radius: 20px;
+    background: #0d1726;
+    border: 1.5px solid rgba(16,185,129,0.55);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 18px;
+  }
+  .cover h1 {
+    font-size: 36pt;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    line-height: 1.08;
+    margin-bottom: 12px;
+  }
+  .cover h1 span { color: #10b981; }
+  .cover-sub {
+    font-size: 13.5pt;
+    color: #cbd5e1;
+    max-width: 145mm;
+    line-height: 1.5;
+    margin-bottom: 22px;
+  }
+  .cover-pills {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;
+  }
+  .cover-pill {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.16);
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-size: 9pt;
+    color: #e2e8f0;
+    font-weight: 600;
+  }
+  .cover-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 22px 0;
+  }
+  .cstat {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .cstat b { display: block; font-size: 16pt; color: #34d399; }
+  .cstat span { font-size: 8.5pt; color: #94a3b8; }
+  .cover-footer {
+    border-top: 1px solid rgba(255,255,255,0.14);
+    padding-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-size: 9.2pt;
+    color: #cbd5e1;
+  }
+  .cover-footer .author b { color: #ffffff; font-size: 12.5pt; display: block; }
+  .cover-footer .links { text-align: right; font-size: 8.5pt; color: #7dd3fc; line-height: 1.6; }
+
+  /* Content Styling */
+  h2.chapter {
+    font-size: 14.5pt;
+    font-weight: 800;
+    color: #0b1628;
+    border-left: 4.5px solid #10b981;
+    padding-left: 10px;
+    margin: 8px 0 7px;
+    page-break-after: avoid;
+  }
+  .chapter-tag {
+    display: block;
+    font-size: 8pt;
+    font-weight: 700;
+    color: #059669;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-bottom: 1px;
+  }
+  h3 {
+    font-size: 12pt;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 13px 0 5px;
+    page-break-after: avoid;
+  }
+  p { margin-bottom: 7px; color: #1e293b; }
+  ul, ol { margin: 5px 0 9px 18px; color: #1e293b; }
+  li { margin-bottom: 3.5px; }
+
+  .box {
+    border-radius: 9px;
+    padding: 10px 13px;
+    margin: 9px 0;
+    break-inside: avoid;
+  }
+  .box-green { background: #ecfdf5; border: 1px solid #a7f3d0; border-left: 4px solid #10b981; }
+  .box-blue { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #2563eb; }
+  .box-amber { background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #f59e0b; }
+  .box-slate { background: #f8fafc; border: 1px solid #cbd5e1; }
+  .box b.title { display: block; font-size: 9.8pt; margin-bottom: 3px; color: #0f172a; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0; }
+  .card {
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    padding: 9px 11px;
+    background: #ffffff;
+    break-inside: avoid;
+  }
+  .card b.ctitle { color: #059669; font-size: 10.2pt; display: block; margin-bottom: 2px; }
+  .card .eg { font-size: 8.8pt; color: #475569; margin-top: 3px; background: #f1f5f9; padding: 3px 6px; border-radius: 5px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 5px 0 8px;
+    font-size: 8pt;
+  }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  th {
+    background: #0b1628;
+    color: #f8fafc;
+    text-align: left;
+    padding: 4.5px 6px;
+    font-size: 7.7pt;
+    letter-spacing: 0.2px;
+  }
+  td {
+    border-bottom: 1px solid #e2e8f0;
+    padding: 3.1px 5.5px;
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) { background: #f8fafc; }
+  .code {
+    font-family: Consolas, "Courier New", monospace;
+    background: #0f172a;
+    color: #34d399;
+    padding: 8px 11px;
+    border-radius: 7px;
+    font-size: 8.6pt;
+    margin: 7px 0;
+    break-inside: avoid;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 7.8pt;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #d1fae5;
+    color: #065f46;
+  }
+  .pill-red { background: #fee2e2; color: #991b1b; }
+  .pill-blue { background: #dbeafe; color: #1e40af; }
+  .pill-amber { background: #fef3c7; color: #92400e; }
+  .page-break { page-break-before: always; }
+  .svg-wrap {
+    text-align: center;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 6px;
+    background: #f8fafc;
+    margin: 6px 0;
+    break-inside: avoid;
+  }
+  .toc-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 5.5px 0;
+    border-bottom: 1px dotted #cbd5e1;
+    font-size: 10pt;
+  }
+  .toc-row b { color: #059669; }
+  .term-card {
+    border: 1px solid #e2e8f0;
+    border-left: 3.5px solid #10b981;
+    border-radius: 6px;
+    padding: 5px 9px;
+    margin-bottom: 4.5px;
+    background: #fff;
+    break-inside: avoid;
+  }
+  .term-card .tname { font-weight: 800; color: #0b1628; font-size: 9.2pt; }
+  .term-card .tmeta { font-size: 7.5pt; color: #059669; font-weight: 700; margin-left: 6px; }
+  .term-card p { font-size: 8.3pt; margin: 1px 0; }
+  .small-muted { font-size: 8.3pt; color: #64748b; }
+</style>
+</head>
+<body>
+
+<!-- ==================== COVER PAGE ==================== -->
+<section class="cover">
+  <div>
+    <span class="cover-badge">Complete Hinglish Handbook · v1.1.0</span>
+  </div>
+
+  <div>
+    <div class="cover-logo">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+        <rect x="2" y="14" width="3.2" height="7" rx="1" fill="#10b981"/>
+        <rect x="7.6" y="10" width="3.2" height="11" rx="1" fill="#10b981"/>
+        <rect x="13.2" y="7" width="3.2" height="14" rx="1" fill="#10b981"/>
+        <rect x="18.8" y="3" width="3.2" height="18" rx="1" fill="#38bdf8"/>
+        <path d="M2 12.5 L9 7.8 L14.5 9.8 L21.2 2.2" stroke="#f8fafc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h1>StockLens <span>Pro</span></h1>
+    <div class="cover-sub">
+      Ek <b>Zero-to-Hero Non-Technical Guide</b> — Jisse Koi Bhi Insaan (Chahe Coding Ya Stock Market Na Aata Ho!) Poore App, Architecture Aur Har Ek Financial Term Ko Aasani Se Samajh Sakta Hai.
+    </div>
+    <div class="cover-pills">
+      <span class="cover-pill">Native Android (Kotlin + Compose)</span>
+      <span class="cover-pill">Safe AST Screener</span>
+      <span class="cover-pill">Live Canvas Charts</span>
+      <span class="cover-pill">A–Z Stock Market Terms</span>
+      <span class="cover-pill">Paper Trading & Backtester</span>
+    </div>
+
+    <div class="cover-stats">
+      <div class="cstat"><b>18</b><span>Android Modules</span></div>
+      <div class="cstat"><b>60+</b><span>NSE/BSE Demo Stocks</span></div>
+      <div class="cstat"><b>25+</b><span>Screener Strategies</span></div>
+      <div class="cstat"><b>7/7</b><span>Unit Tests Passed</span></div>
+    </div>
+  </div>
+
+  <div class="cover-footer">
+    <div class="author">
+      <span style="font-size:8.2pt;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;">Created By</span>
+      <b>Ansh Gupta</b>
+      <span style="font-size:8.3pt;color:#94a3b8;">Educational Research & Paper-Trading Platform</span>
+    </div>
+    <div class="links">
+      GitHub: github.com/Ansh79825/StockLensPro<br>
+      Live Demo: ansh79825.github.io/StockLensPro/<br>
+      APK Release: v1.1.0 (20.30 MB)
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TABLE OF CONTENTS ==================== -->
+<h2 class="chapter"><span class="chapter-tag">Index</span>Is Guide Mein Kya-Kya Hai?</h2>
+<p>Ye PDF specially is tarah banayi gayi hai ki agar aapko <b>coding zero aati hai</b> aur <b>stock market ke words confusing lagte hain</b>, tab bhi aap isse padhkar StockLens Pro ko poori tarah samajh jaoge aur kisi ko bhi confident hokar explain kar paoge!</p>
+
+<div class="box box-slate" style="margin-top:12px;">
+  <div class="toc-row"><span><b>Chapter 1</b> — StockLens Pro Kya Hai? (Bilkul Aasan Bhasha Mein)</span><span>Page 3</span></div>
+  <div class="toc-row"><span><b>Chapter 2</b> — App Ke Saare Screens Ka Tour (Splash se Lens AI tak)</span><span>Page 4</span></div>
+  <div class="toc-row"><span><b>Chapter 3</b> — App Andar Se Kaise Bana Hai? (Restaurant Analogy!)</span><span>Page 5</span></div>
+  <div class="toc-row"><span><b>Chapter 4</b> — Basic Stock Market Terms (Share, NSE, Nifty, Market Cap, P/E...)</span><span>Page 6</span></div>
+  <div class="toc-row"><span><b>Chapter 5</b> — Fundamental Analysis & Quality Scores (ROE, ROCE, DuPont, Piotroski...)</span><span>Page 7</span></div>
+  <div class="toc-row"><span><b>Chapter 6</b> — Charts & Technical Indicators (Candle SVG, RSI, MACD, Bollinger...)</span><span>Page 8</span></div>
+  <div class="toc-row"><span><b>Chapter 7</b> — Market Breadth, Portfolio & Quant Terms (VIX, XIRR, Backtest...)</span><span>Page 9</span></div>
+  <div class="toc-row"><span><b>Chapter 8</b> — Security, Data Modes, Offline Support & Lens AI</span><span>Page 10</span></div>
+  <div class="toc-row"><span><b>Chapter 9</b> — Project Stats, Important Links & Setup Commands</span><span>Page 11</span></div>
+</div>
+
+<div class="box box-amber" style="margin-top:14px;">
+  <b class="title">Zaroori Baat (Disclaimer — Padhna Zaroori Hai!)</b>
+  StockLens Pro ek <b>Research, Learning aur Paper-Trading app</b> hai. Ye koi real-money brokerage app (Zerodha/Groww jaisa) nahi hai, aur na hi ye kisi stock ko kharidne ya bechne ki financial advice deta hai. Isme jo numbers dikhte hain wo abhi <b>DEMO DATA</b> (practice ke liye banaya gaya realistic dataset) hain, taaki koi bhi bina paise khoye aur bina fake live claim ke sab kuch seekh sake.
+</div>
+
+<div class="box box-green" style="margin-top:12px;">
+  <b class="title">Is Guide Ko Kaise Padhein?</b>
+  <ul>
+    <li><b>Non-technical log / Friends / Faculty:</b> Chapter 1, 2, 3 padh lo — aapko 5 minute mein samajh aa jayega ki app kya karta hai aur itna special kyu hai.</li>
+    <li><b>Stock Market Beginners:</b> Chapter 4, 5, 6, 7 ek mini-book hai — har term real-life Indian example (chai shop, school marksheet, FD, cricket) ke saath explain kiya gaya hai!</li>
+    <li><b>Developers / Interview Prep:</b> Chapter 3 aur 8 mein architecture, AST security, BigDecimal math aur offline caching ka logic samjhaya gaya hai.</li>
+  </ul>
+</div>
+
+<!-- ==================== CHAPTER 1 ==================== -->
+<div class="page-break"></div>
+<h2 class="chapter"><span class="chapter-tag">Chapter 1</span>StockLens Pro Kya Hai? (Bilkul Aasan Bhasha Mein)</h2>
+
+<p>Socho agar aap market se ek <b>car</b> ya <b>phone</b> kharidne jaate ho, to aap seedha paise nahi de dete. Pehle check karte ho: price sahi hai kya? Mileage kitni hai? Purane reviews kaise hain? Dusre phones se compare karke best value dekhte ho.</p>
+
+<p>Bilkul waise hi, jab log <b>Stock Market (Share Bazaar)</b> mein kisi company (jaise TCS, Infosys, HDFC Bank) ke baare mein research karte hain, to unhe hazaron numbers, charts, balance sheets aur technical signals dekhne padte hain. Normal beginners ke liye ye sab alag-alag websites par dhoondhna bahut mushkil hota hai.</p>
+
+<div class="box box-green">
+  <b class="title">1-Line Definition of StockLens Pro:</b>
+  StockLens Pro ek <b>All-in-One Stock Market Research Terminal</b> hai jo aapke Android phone ko <b>Google Maps + Doctor ki X-Ray Machine + Flight Simulator</b> jaisa bana deta hai — sirf Indian stock market ke liye!
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <b class="ctitle">1. Google Maps for Markets</b>
+    Dashboard aur Heatmap se ek second mein dikh jaata hai ki aaj bazaar hara (upar) hai ya laal (niche), kaunsa sector chal raha hai, aur kaunse stocks sabse zyada move kar rahe hain.
+  </div>
+  <div class="card">
+    <b class="ctitle">2. X-Ray Machine (Research)</b>
+    Kisi bhi company ka full health check-up: kamai badh rahi hai? Karza kitna hai? Profit asli cash mein badal raha hai ya sirf paper par? Sab kuch 9 clean tabs mein!
+  </div>
+  <div class="card">
+    <b class="ctitle">3. Smart Filter (Screener)</b>
+    Hazaaron stocks mein se sirf apni pasand ke stocks 1 second mein dhoondhna — jaise Amazon par filter lagate ho "Under ₹15,000 + 4★ rating".
+  </div>
+  <div class="card">
+    <b class="ctitle">4. Flight Simulator (Paper Trade)</b>
+    Jaise pilot asli plane udane se pehle simulator mein practice karta hai, waise hi yahan <b>₹10 Lakh virtual (nakli) paison</b> se bina loss ke trading practice kar sakte ho!
+  </div>
+</div>
+
+<h3>Ye App Kin Logon Ke Liye Hai?</h3>
+<ul>
+  <li><b>Students & Beginners:</b> Jo bina paisa dubaye stock analysis, charts aur ratios seekhna chahte hain.</li>
+  <li><b>Retail Investors:</b> Jo company kharidne se pehle comparison, shareholding aur financial statements check karna chahte hain.</li>
+  <li><b>Financial Researchers:</b> Jo custom rules likhkar backtesting aur strategy analysis karna chahte hain.</li>
+  <li><b>Tech Reviewers / Recruiters:</b> Jo dekhna chahte hain ki ek real-world fintech startup app (18 modules, custom Canvas charts, safe AST parser, FastAPI backend) kaise banaya jaata hai.</li>
+</ul>
+
+<h3>Market Mein Maujood Apps Se Inspiration</h3>
+<p>Ye app functionals ke maamle mein <b>TradingView</b> (charts), <b>Screener.in</b> (filters & financials), <b>Tickertape</b> (clean UI & heatmap), <b>Trendlyne</b> (scores & alerts), aur <b>Bloomberg Terminal</b> (dark professional look) se inspired hai — lekin iska <b>code, design, logo aur identity 100% original</b> hai aur <b>Ansh Gupta</b> dwara banaya gaya hai.</p>
+
+<div class="box box-blue">
+  <b class="title">Non-Negotiable Quality Rules (Jo Humne Follow Kiye)</b>
+  <ul>
+    <li><b>100% Native Android:</b> Kotlin & Jetpack Compose se bana hai (koi website wrapper, Flutter ya React Native nahi).</li>
+    <li><b>No Fake Live Prices:</b> Har screen par clear orange <b>DEMO DATA</b> badge laga hai taaki user ko kabhi dhokha na ho.</li>
+    <li><b>Offline Ready:</b> Internet na ho tab bhi watchlist, portfolio, saved screeners, notes aur cached data chalta hai!</li>
+    <li><b>Zero Hardcoded Secrets:</b> Koi API password code ke andar nahi chhupaya gaya.</li>
+  </ul>
+</div>
+
+<!-- ==================== CHAPTER 2 ==================== -->
+<div class="page-break"></div>
+<h2 class="chapter"><span class="chapter-tag">Chapter 2</span>App Ke Saare Screens Ka Tour (Har Feature Simple Words Mein)</h2>
+
+<p>Jab aap <b>StockLens Pro</b> phone par open karte ho, to aapko kya-kya milta hai — chaliye step-by-step ghoomte hain:</p>
+
+<table>
+  <thead>
+    <tr><th style="width:22%;">Screen / Feature</th><th style="width:45%;">Ye Kya Karta Hai? (Simple Hinglish)</th><th style="width:33%;">Real-Life Analogy</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>Splash Screen</b><br><span class="pill">NEW v1.1.0</span></td>
+      <td>App khulte hi dark midnight screen par emerald logo smoothly zoom-in hota hai, tagline dikhti hai aur niche likha aata hai <b>"Created by Ansh Gupta"</b>.</td>
+      <td>Netflix/Spotify khulte hi jo branded intro animation aata hai — premium first impression!</td>
+    </tr>
+    <tr>
+      <td><b>1. Dashboard</b></td>
+      <td>Main home screen! Yahan Nifty 50, Sensex, Bank Nifty, India VIX, Market Breadth (kitne stocks upar/niche), Top Gainers/Losers, Sector Rotation, Portfolio preview, Events aur News dikhte hain.</td>
+      <td>Car ka dashboard — speed, fuel, temperature sab ek nazar mein!</td>
+    </tr>
+    <tr>
+      <td><b>2. Markets & Heatmap</b></td>
+      <td>Rang-biranga box chart (Treemap Heatmap). Badi company = bada dabba! Hara = upar gaya, Laal = niche gaya. Sector par tap karke zoom kar sakte ho (1D / 1W / 1M / Volume).</td>
+      <td>School ka attendance board jisme green/red colours se turant mood samajh aa jaaye.</td>
+    </tr>
+    <tr>
+      <td><b>3. Global Search</b></td>
+      <td>Company name, symbol (INFY), ISIN number, ya sector (Pharma) likhte hi instant fuzzy search results milte hain, matching letters highlight hote hain.</td>
+      <td>Phone ke contacts mein spelling half type karne par bhi naam mil jaana!</td>
+    </tr>
+    <tr>
+      <td><b>4. Stock Screener</b><br><span class="pill">HERO FEATURE</span></td>
+      <td>Aap apni marzi ki shart (rule) likh sakte ho — jaise <i>"MarketCap &gt; 10000 Cr AND ROCE &gt; 20 AND DebtToEquity &lt; 0.5"</i>. Saath mein <b>25 ready-made presets</b>, sorting, save karna aur CSV export!</td>
+      <td>Amazon filter: "Price ₹20k se kam + Battery 5000mAh + 5-star review".</td>
+    </tr>
+    <tr>
+      <td><b>5. Stock Details Terminal</b></td>
+      <td>Kisi bhi stock par tap karne se <b>9 tabs</b> khulte hain: Overview, Charts, Technicals, Fundamentals (DuPont, Piotroski, Altman), Financials (Annual/Quarterly), Shareholding, Actions, Peers, News + personal offline Notes!</td>
+      <td>Kisi insaan ka poora medical check-up folder (blood test + X-ray + history).</td>
+    </tr>
+    <tr>
+      <td><b>6. Interactive Charts</b></td>
+      <td>Haath se zoom (pinch) karo, left-right scroll karo, kisi candle par tap karke Open/High/Low/Close dekho. Indicators (SMA, EMA, Bollinger, RSI, MACD) lagao aur Trendline/Fibonacci draw karo!</td>
+      <td>Digital blackboard jisme aap graph par khud pencil se lines draw kar sakte ho.</td>
+    </tr>
+    <tr>
+      <td><b>7. Watchlists</b></td>
+      <td>Apni pasand ke stocks ki multiple lists banao, upar-niche reorder karo, tags lagao. Bonus: <b>Dynamic Watchlist</b> jo screener rule ke hisaab se khud update hoti hai!</td>
+      <td>YouTube playlists — ek "Favorites", ek "Future Watch"!</td>
+    </tr>
+    <tr>
+      <td><b>8. Portfolio Analytics</b></td>
+      <td>Apne Buy/Sell/Dividend entries daalo. App khud Profit/Loss, XIRR return, Risk (Volatility, Max Drawdown, Sharpe), Sector Donut Chart aur Equity Curve nikalta hai. CSV export bhi!</td>
+      <td>Personal CA (accountant) jo har paise ka exact hisaab rakhta hai.</td>
+    </tr>
+    <tr>
+      <td><b>9. Stock Comparison</b></td>
+      <td>Ek saath <b>5 companies</b> ko side-by-side compare karo — normalized performance chart (Base = 100) + P/E, ROE, ROCE, D/E table.</td>
+      <td>Flipkart/Amazon ka "Compare 4 Phones" feature.</td>
+    </tr>
+    <tr>
+      <td><b>10. Backtesting Engine</b></td>
+      <td>Purane 1 saal ke data par apni strategy test karo ("Agar SMA20 ne SMA50 ko upar cross kiya to buy"). App batata hai kitna return, win rate aur max loss hota!</td>
+      <td>Time machine: "Agar maine pichhle saal ye rule follow kiya hota to kya hota?"</td>
+    </tr>
+    <tr>
+      <td><b>11. Paper Trading</b></td>
+      <td><b>₹10,00,000 virtual cash</b> se Market/Limit/Stop orders lagao, trading journal likho aur open positions track karo. Har jagah clear <b>PAPER TRADING</b> warning hoti hai.</td>
+      <td>Monopoly game ya driving simulator — zero real loss!</td>
+    </tr>
+    <tr>
+      <td><b>12. Alerts & News</b></td>
+      <td>Price, % change, Volume spike ya RSI threshold alerts lagao (cooldown protection ke saath taaki spam na ho). News feed + Corporate Calendar (Dividend/Split/Bonus/IPO) + Bookmarks!</td>
+      <td>Phone ka alarm clock + morning newspaper.</td>
+    </tr>
+    <tr>
+      <td><b>13. Lens AI Assistant</b></td>
+      <td>Normal English mein poocho: <i>"Find companies with strong profitability, low debt, and growth"</i> — ye use safe screener query mein badal deta hai! Koi API key zaroori nahi.</td>
+      <td>Smart research dost jo seedhi bhasha ko formula mein convert kar de.</td>
+    </tr>
+    <tr>
+      <td><b>14. Settings & Themes</b></td>
+      <td>3 premium themes switch karo: <b>Premium Dark</b>, <b>AMOLED Black</b> (battery saver!), <b>Clean Light</b>. Dashboard sections hide/show karo, backend URL badlo, haptics toggle karo.</td>
+      <td>Phone ka control panel — apne taste ke hisaab se customize!</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ==================== CHAPTER 3 ==================== -->
+<div class="page-break"></div>
+<h2 class="chapter"><span class="chapter-tag">Chapter 3</span>App Andar Se Kaise Bana Hai? (Restaurant Kitchen Analogy!)</h2>
+
+<p>Bahut log sochte hain ki app ek hi lambi file mein likha hota hai. <b>Nahi!</b> Agar poora app ek hi file mein ho, to ek chhota button badalne se doosri screen toot sakti hai. Isliye bade fintech startups (jaise Groww, Zerodha, Swiggy) <b>Modular Clean Architecture</b> use karte hain — bilkul ek <b>5-Star Restaurant Kitchen</b> ki tarah!</p>
+
+<div class="svg-wrap">
+  <svg width="640" height="225" viewBox="0 0 640 225" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="640" height="225" rx="10" fill="#f8fafc"/>
+    <text x="320" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="#0b1628">StockLens Pro — Restaurant Analogy Flow Diagram</text>
+
+    <!-- Box 1 -->
+    <rect x="18" y="54" width="130" height="72" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="83" y="78" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">UI Screens</text>
+    <text x="83" y="95" text-anchor="middle" font-size="9.5" fill="#064e3b">(:feature:*)</text>
+    <text x="83" y="112" text-anchor="middle" font-size="9" fill="#475569">Dining Table &amp; Decor</text>
+
+    <!-- Arrow 1 -->
+    <line x1="148" y1="90" x2="178" y2="90" stroke="#0f172a" stroke-width="2"/>
+    <polygon points="178,85 188,90 178,95" fill="#0f172a"/>
+
+    <!-- Box 2 -->
+    <rect x="188" y="54" width="122" height="72" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="249" y="78" text-anchor="middle" font-size="11" font-weight="800" fill="#1e40af">ViewModel</text>
+    <text x="249" y="95" text-anchor="middle" font-size="9.5" fill="#1e3a8a">(StateFlow)</text>
+    <text x="249" y="112" text-anchor="middle" font-size="9" fill="#475569">Smart Waiter</text>
+
+    <!-- Arrow 2 -->
+    <line x1="310" y1="90" x2="340" y2="90" stroke="#0f172a" stroke-width="2"/>
+    <polygon points="340,85 350,90 340,95" fill="#0f172a"/>
+
+    <!-- Box 3 -->
+    <rect x="350" y="54" width="132" height="72" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="416" y="78" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">Repository + Engines</text>
+    <text x="416" y="95" text-anchor="middle" font-size="9.5" fill="#78350f">(:core:data)</text>
+    <text x="416" y="112" text-anchor="middle" font-size="9" fill="#475569">Head Chef (Brain)</text>
+
+    <!-- Arrow 3 -->
+    <line x1="482" y1="90" x2="512" y2="90" stroke="#0f172a" stroke-width="2"/>
+    <polygon points="512,85 522,90 512,95" fill="#0f172a"/>
+
+    <!-- Box 4 -->
+    <rect x="522" y="42" width="102" height="44" rx="8" fill="#0b1628"/>
+    <text x="573" y="61" text-anchor="middle" font-size="10" font-weight="700" fill="#34d399">Room DB</text>
+    <text x="573" y="76" text-anchor="middle" font-size="8.5" fill="#cbd5e1">Local Fridge (Offline)</text>
+
+    <rect x="522" y="96" width="102" height="44" rx="8" fill="#0b1628"/>
+    <text x="573" y="115" text-anchor="middle" font-size="10" font-weight="700" fill="#38bdf8">FastAPI API</text>
+    <text x="573" y="130" text-anchor="middle" font-size="8.5" fill="#cbd5e1">Online Warehouse</text>
+
+    <!-- Bottom bar -->
+    <rect x="18" y="158" width="606" height="48" rx="9" fill="#e2e8f0"/>
+    <text x="321" y="178" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0f172a">Support Modules:   :core:model (Menu Cards)   •   :core:designsystem (Theme &amp; Fonts)   •   :core:charts (Artist Canvas)</text>
+    <text x="321" y="195" text-anchor="middle" font-size="9.2" fill="#475569">Hilt Dependency Injection = Restaurant Manager jo sahi waiter ko sahi chef se automatically mila deta hai!</text>
+  </svg>
+</div>
+
+<h3>Har Technical Word Ka Simple Meaning</h3>
+<div class="grid-2">
+  <div class="card">
+    <b class="ctitle">Kotlin &amp; Jetpack Compose</b>
+    Google ka sabse modern Android toolkit. Isse fast, smooth aur beautiful buttons/screens bante hain bina purane XML code ke.
+  </div>
+  <div class="card">
+    <b class="ctitle">18 Modules (Clean Architecture)</b>
+    Project ko 18 alag-alag clean dibbon (folders) mein baanta hai — taaki Charting, Screener, Portfolio sab independent aur maintainable rahein.
+  </div>
+  <div class="card">
+    <b class="ctitle">Room Database (14 Tables)</b>
+    Phone ke andar bana chhota SQLite storage (fridge). Watchlist, Portfolio, Alerts, Notes aur Saved Screeners bina internet ke safe rehte hain.
+  </div>
+  <div class="card">
+    <b class="ctitle">DataStore Preferences</b>
+    User ki settings (Dark/Light theme, hidden sections, virtual cash balance) save karne ka modern &amp; safe tarika.
+  </div>
+  <div class="card">
+    <b class="ctitle">Hilt (Dependency Injection)</b>
+    Khud-ba-khud har screen ko uski zaroori cheez (repository/database) connect kar deta hai. Code clean aur bug-free rehta hai.
+  </div>
+  <div class="card">
+    <b class="ctitle">FastAPI + PostgreSQL + Redis</b>
+    Cloud side backend: <b>FastAPI</b> = super-fast waiter, <b>PostgreSQL</b> = permanent locker, <b>Redis</b> = ultra-fast table notepad (cache).
+  </div>
+</div>
+
+<!-- ==================== CHAPTER 4 ==================== -->
+<div class="page-break"></div>
+<h2 class="chapter"><span class="chapter-tag">Chapter 4</span>Basic Stock Market Terms (Zero-Jargon Hinglish Dictionary)</h2>
+
+<p>Ab aate hain sabse useful hisse par! Neeche wo <b>saare basic aur valuation terms</b> hain jo StockLens Pro mein use hue hain — bina boring kitab wali language ke:</p>
+
+<div class="term-card">
+  <span class="tname">Share / Stock (Equity)</span><span class="tmeta">Basic</span>
+  <p><b>Matlab:</b> Kisi company ka ek chhota sa hissa (ownership). Agar aapne TCS ka 1 share liya, to aap TCS ke bahut chhote maalik ban gaye! <b>Analogy:</b> Ek bade pizza ka 1 slice.</p>
+</div>
+
+<div class="term-card">
+  <span class="tname">NSE &amp; BSE (Exchanges)</span><span class="tmeta">Basic</span>
+  <p><b>Matlab:</b> India ke 2 main stock bazaar jahan shares kharide aur beche jaate hain. <b>NSE</b> = National Stock Exchange, <b>BSE</b> = Bombay Stock Exchange. <b>Analogy:</b> Jaise Sabzi Mandi jahan saare buyers-sellers milte hain — bas ye digital hai!</p>
+</div>
+
+<div class="term-card">
+  <span class="tname">NIFTY 50, SENSEX &amp; BANK NIFTY (Indices)</span><span class="tmeta">Benchmark</span>
+  <p><b>Matlab:</b> India ki top companies ka combined scoreboard. <b>NIFTY 50</b> = NSE ki top 50 companies ka score. <b>SENSEX</b> = BSE ki top 30 companies. <b>BANK NIFTY</b> = top banks ka score. <b>Analogy:</b> Class ke toppers ki average percentage se pata chalta hai ki paper easy tha ya tough!</p>
+</div>
+
+<div class="term-card">
+  <span class="tname">ISIN</span><span class="tmeta">Identifier</span>
+  <p><b>Matlab:</b> Har company ke share ka 12-character unique ID code (e.g. <code>INE009A01021</code>). <b>Analogy:</b> Jaise aapka Aadhaar Card number — duniya mein kisi doosri company ka same nahi ho sakta.</p>
+</div>
+
+<div class="term-card">
+  <span class="tname">Market Cap (Market Capitalization)</span><span class="tmeta">Size · ₹ Cr</span>
+  <p><b>Matlab:</b> Poori company ki aaj ki bazaar keemat = <i>Share Price × Total Shares</i>. India mein isse <b>Crore (Cr)</b> ya <b>Lakh Cr</b> mein napte hain.</p>
+  <p><b>Categories:</b> <b>Large-Cap</b> (hathi — stable, bada business), <b>Mid-Cap</b> (teenager — balanced growth + risk), <b>Small-Cap</b> (startup-like — tez bhag sakta hai par gir bhi tez sakta hai!).</p>
+</div>
+
+<div class="term-card">
+  <span class="tname">Enterprise Value (EV)</span><span class="tmeta">Valuation</span>
+  <p><b>Matlab:</b> Agar aap kisi poori company ko kharidna chaho to asli price = <i>Market Cap + Company ka Karza (Debt) − Company ke paas rakha Cash</i>. <b>Analogy:</b> Ghar kharidte waqt sirf token price nahi, uspar chala loan bhi ginna padta hai!</p>
+</div>
+
+<div class="term-card">
+  <span class="tname">EPS (Earnings Per Share)</span><span class="tmeta">Profitability</span>
+  <p><b>Matlab:</b> Har 1 share ne saal bhar mein kitna net profit kamaya = <i>Total Net Profit ÷ Total Shares</i>. Zyada aur lagatar badhta EPS achha mana jaata hai.</p>
+</div>
+
+<div class="term-card">
+  <span class="tname">P/E Ratio (Price-to-Earnings)</span><span class="tmeta">Valuation</span>
+  <p><b>Matlab:</b> ₹1 ka profit kamane ke liye bazaar aapse kitne ₹ maang raha hai = <i>Share Price ÷ EPS</i>. <b>Analogy:</b> Ek chai ki dukan saal mein ₹1 lakh kamati hai. Agar maalik ₹15 lakh maange to P/E = 15 (15 saal mein paisa vasool!). <b>Tip:</b> Hamesha same sector ki doosri companies se compare karo — sirf sasta P/E dekh kar mat koodo!</p>
+</div>
+
+<div class="term-card">
+  <span class="tname">Forward P/E, P/B, P/S, PEG &amp; EV/EBITDA</span><span class="tmeta">Advanced Valuation</span>
+  <p><b>Forward P/E:</b> Agle saal ke expected profit par P/E. &nbsp;|&nbsp; <b>P/B (Price-to-Book):</b> Company ki net property/assets (Book Value) se price kitna guna hai (banks ke liye best!). &nbsp;|&nbsp; <b>P/S (Price-to-Sales):</b> Total bikri (revenue) se price ka comparison. &nbsp;|&nbsp; <b>PEG Ratio:</b> P/E ko growth rate se divide karo — agar growth ke hisaab se price reasonable hai to PEG &lt; 1–1.5 achha mana jaata hai. &nbsp;|&nbsp; <b>EV/EBITDA:</b> Total business keemat ÷ core cash operating profit (debt wale businesses compare karne ke liye mast).</p>
+</div>
+
+<div class="term-card">
+  <span class="tname">52-Week High &amp; 52-Week Low</span><span class="tmeta">Price Range</span>
+  <p><b>Matlab:</b> Pichhle 1 saal (52 hafton) mein share sabse upar kahan gaya aur sabse niche kahan gira. StockLens Pro ke Overview tab mein iska ek green progress bar dikhta hai!</p>
+</div>
+
+<div class="term-card">
+  <span class="tname">Gap-Up &amp; Gap-Down</span><span class="tmeta">Opening Move</span>
+  <p><b>Matlab:</b> Kal jahan share band hua tha, aaj seedha usse kaafi upar khulna = <b>Gap-Up</b> (usually positive news). Kaafi niche khulna = <b>Gap-Down</b> (usually negative news).</p>
+</div>
+
+<!-- ==================== CHAPTER 5 ==================== -->
+<div class="page-break"></div>
+<h2 class="chapter"><span class="chapter-tag">Chapter 5</span>Fundamental Analysis &amp; Health Scores (Company Ki Asli Taaqat)</h2>
+
+<p>Fundamentals batate hain ki company <b>andar se strong hai ya khokhli</b>. Ye saare ratios aur models <b>StockLens Pro</b> khud calculate karta hai:</p>
+
+<table>
+  <thead>
+    <tr><th style="width:24%;">Term</th><th style="width:46%;">Aasan Meaning + Analogy</th><th style="width:30%;">Rule of Thumb (Educational)</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>ROE</b><br>(Return on Equity)</td>
+      <td>Malikon (shareholders) ke ₹100 par company ne saal mein kitna net profit kamaya.</td>
+      <td>15%+ consistent achha mana jaata hai (D/E zaroor check karein!).</td>
+    </tr>
+    <tr>
+      <td><b>ROCE</b><br>(Return on Capital Employed)</td>
+      <td>Apna paisa + udhaar ka paisa dono milakar company kitna efficient profit banati hai. <b>Debt se cheat nahi hota!</b></td>
+      <td>18%–20%+ bahut strong capital efficiency maani jaati hai.</td>
+    </tr>
+    <tr>
+      <td><b>ROA / ROIC</b></td>
+      <td><b>ROA:</b> Company ke total assets (machines, buildings) par profit. <b>ROIC:</b> Core business mein lage paison par return.</td>
+      <td>Peers ke comparison mein zyada hona better hai.</td>
+    </tr>
+    <tr>
+      <td><b>Margins</b><br>(Gross / Operating / Net / EBITDA)</td>
+      <td>₹100 ki bikri mein se kharche kaatne ke baad kitne ₹ bache. <b>Operating Margin</b> = core business power. <b>Net Margin</b> = tax/interest ke baad asli bachat.</td>
+      <td>High &amp; stable margins = strong brand / pricing power (moat).</td>
+    </tr>
+    <tr>
+      <td><b>Debt-to-Equity (D/E)</b></td>
+      <td>Apni jeb ke ₹1 ke mukable company par kitne ₹ ka karza (loan) hai.</td>
+      <td>Non-banks ke liye &lt; 0.5 safe/low debt mana jaata hai.</td>
+    </tr>
+    <tr>
+      <td><b>Interest Coverage</b></td>
+      <td>Company apne operating profit se loan ka byaaj (interest) kitni baar chuka sakti hai.</td>
+      <td>5x–10x+ comfortable buffer hai (tension-free).</td>
+    </tr>
+    <tr>
+      <td><b>Current &amp; Quick Ratio</b></td>
+      <td>Agle 1 saal ke bill bharne ke liye company ke paas kitna cash/short-term maal hai.</td>
+      <td>Current Ratio &gt; 1.5 healthy liquidity dikhata hai.</td>
+    </tr>
+    <tr>
+      <td><b>Free Cash Flow (FCF) &amp; FCF Yield</b></td>
+      <td>Sab kharche aur nayi machines (CapEx) lagane ke baad <b>tijori mein bacha asli cash!</b></td>
+      <td>Positive &amp; growing FCF = asli earnings, paper profits nahi!</td>
+    </tr>
+    <tr>
+      <td><b>Dividend Yield &amp; Payout Ratio</b></td>
+      <td>Share rakhne par har saal company jo "bonus rent/profit hissa" deti hai (% of share price).</td>
+      <td>Sustainable payout (20–75%) aur FCF positive hona chahiye.</td>
+    </tr>
+    <tr>
+      <td><b>Promoter Holding &amp; Pledge</b></td>
+      <td>Owners ke paas kitne % shares hain. <b>Pledge</b> = unhone kitne shares girvi (loan ke liye) rakhe hain!</td>
+      <td>High promoter holding + <b>0% Pledge</b> best! High pledge = Red Flag.</td>
+    </tr>
+    <tr>
+      <td><b>FII &amp; DII</b></td>
+      <td><b>FII:</b> Foreign bade investors. <b>DII:</b> Indian Mutual Funds/LIC jaise bade players.</td>
+      <td>Lagatar badhti institutional buying positive sign hoti hai.</td>
+    </tr>
+    <tr>
+      <td><b>Consolidated vs Standalone</b></td>
+      <td><b>Standalone</b> = sirf main company. <b>Consolidated</b> = main company + uski saari subsidiary/bachchi companies ka total!</td>
+      <td>Research mein hamesha Consolidated ko priority di jaati hai.</td>
+    </tr>
+    <tr>
+      <td><b>TTM &amp; CAGR</b></td>
+      <td><b>TTM:</b> Trailing 12 Months (pichhle 4 quarters ka total). <b>CAGR:</b> Har saal average kitne % speed se business/paisa badha!</td>
+      <td>3Y Revenue &amp; Profit CAGR &gt; 12–15% solid compounder pace.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>3 Famous "Doctor Reports" Jo App Khud Banata Hai</h3>
+
+<div class="svg-wrap">
+  <svg width="640" height="122" viewBox="0 0 640 122" xmlns="http://www.w3.org/2000/svg">
+    <text x="320" y="20" text-anchor="middle" font-size="12" font-weight="800" fill="#0b1628">DuPont 3-Factor ROE Breakdown (ROE Asliyat Mein Kahan Se Aa Raha Hai?)</text>
+    <rect x="20" y="38" width="142" height="62" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+    <text x="91" y="61" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">Net Profit Margin</text>
+    <text x="91" y="79" text-anchor="middle" font-size="8.8" fill="#475569">Kitna mehenga / profitable</text>
+    <text x="91" y="91" text-anchor="middle" font-size="8.8" fill="#475569">bech paati hai?</text>
+
+    <text x="176" y="74" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">×</text>
+
+    <rect x="190" y="38" width="142" height="62" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="261" y="61" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e40af">Asset Turnover</text>
+    <text x="261" y="79" text-anchor="middle" font-size="8.8" fill="#475569">Apni machines se kitni</text>
+    <text x="261" y="91" text-anchor="middle" font-size="8.8" fill="#475569">fast sales karti hai?</text>
+
+    <text x="346" y="74" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">×</text>
+
+    <rect x="360" y="38" width="142" height="62" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+    <text x="431" y="61" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">Equity Multiplier</text>
+    <text x="431" y="79" text-anchor="middle" font-size="8.8" fill="#475569">Karza (leverage) use</text>
+    <text x="431" y="91" text-anchor="middle" font-size="8.8" fill="#475569">karke badhaya?</text>
+
+    <text x="516" y="74" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">=</text>
+
+    <rect x="530" y="38" width="90" height="62" rx="8" fill="#0b1628"/>
+    <text x="575" y="67" text-anchor="middle" font-size="14" font-weight="800" fill="#34d399">ROE %</text>
+    <text x="575" y="85" text-anchor="middle" font-size="8.5" fill="#cbd5e1">Exact Truth</text>
+  </svg>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <b class="ctitle">Piotroski F-Score (0 se 9 Marksheet)</b>
+    Company ko <b>9 test</b> dene padte hain (Profit positive? Cash flow &gt; Profit? Karza ghata? Margin badha? etc.). <b>7–9 = Strong, 4–6 = Average, 0–3 = Weak.</b> StockLens Pro saare 9 tick/untick karke dikhata hai!
+  </div>
+  <div class="card">
+    <b class="ctitle">Altman Z-Score (Bankruptcy Meter)</b>
+    Check karta hai ki company financial problem (distress) ke paas to nahi. <b>Safe Zone (≥ 2.99)</b>, <b>Grey Zone (1.81–2.99)</b>, <b>Distress (&lt; 1.81)</b>. <i>Important: Banks/NBFCs par ye formula lagu nahi hota — app ye clear warning dikhata hai!</i>
+  </div>
+</div>
+
+<!-- ==================== CHAPTER 6 ==================== -->
+<div class="page-break"></div>
+<h2 class="chapter"><span class="chapter-tag">Chapter 6</span>Charts &amp; Technical Indicators (Visual Guide)</h2>
+
+<p>Fundamentals batate hain <b>"KAUNSI company achhi hai"</b>. Technical charts batate hain <b>"price ka MOOD aur TREND kaisa chal raha hai"</b>. Neeche Candlestick ka poora logic ek image mein samjho:</p>
+
+<div class="svg-wrap">
+  <svg width="640" height="162" viewBox="0 0 640 162" xmlns="http://www.w3.org/2000/svg">
+    <text x="320" y="18" text-anchor="middle" font-size="12" font-weight="800" fill="#0b1628">Candlestick Kaise Padhein? (1 Candle = 1 Din Ki Kahani)</text>
+
+    <!-- Bullish Green Candle (Left) -->
+    <line x1="92" y1="34" x2="92" y2="136" stroke="#059669" stroke-width="3"/>
+    <rect x="72" y="56" width="40" height="56" rx="3" fill="#10b981"/>
+    <text x="148" y="152" text-anchor="middle" font-size="9.5" font-weight="800" fill="#059669">GREEN (Bullish · Price Upar Gaya)</text>
+    <text x="122" y="38" font-size="9" fill="#0f172a">← High (Sabse mehenga)</text>
+    <text x="122" y="60" font-size="9" font-weight="700" fill="#059669">← Close (Shaam ko band)</text>
+    <text x="122" y="112" font-size="9" font-weight="700" fill="#0f172a">← Open (Subah khula)</text>
+    <text x="122" y="136" font-size="9" fill="#0f172a">← Low (Sabse sasta)</text>
+
+    <!-- Divider -->
+    <line x1="320" y1="32" x2="320" y2="148" stroke="#cbd5e1" stroke-dasharray="4,4" stroke-width="1"/>
+
+    <!-- Bearish Red Candle (Right) -->
+    <line x1="548" y1="34" x2="548" y2="136" stroke="#dc2626" stroke-width="3"/>
+    <rect x="528" y="56" width="40" height="56" rx="3" fill="#ef4444"/>
+    <text x="488" y="152" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">RED (Bearish · Price Niche Gaya)</text>
+    <text x="518" y="38" text-anchor="end" font-size="9" fill="#0f172a">High (Sabse mehenga) →</text>
+    <text x="518" y="60" text-anchor="end" font-size="9" font-weight="700" fill="#0f172a">Open (Upar khula) →</text>
+    <text x="518" y="112" text-anchor="end" font-size="9" font-weight="700" fill="#dc2626">Close (Niche band) →</text>
+    <text x="518" y="136" text-anchor="end" font-size="9" fill="#0f172a">Low (Sabse sasta) →</text>
+  </svg>
+</div>
+
+<h3>5 Chart Types Jo App Support Karta Hai</h3>
+<ul>
+  <li><b>Candlestick:</b> Classic trading chart (upar wali image).</li>
+  <li><b>Heikin-Ashi:</b> Candles ka smoothened version jo chhota noise hata kar trend saaf dikhata hai.</li>
+  <li><b>OHLC:</b> Vertical dandi with left-right ticks (Open left, Close right).</li>
+  <li><b>Line &amp; Area:</b> Sirf closing prices ko jodkar simple pahad jaisa graph (beginners ke liye easiest!).</li>
+</ul>
+
+<h3>Saare Technical Indicators (Simple Hinglish Mein)</h3>
+<table>
+  <thead>
+    <tr><th style="width:24%;">Indicator</th><th style="width:46%;">Ye Kya Batata Hai?</th><th style="width:30%;">Simple Analogy / Signal</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>SMA (20 / 50 / 200)</b></td>
+      <td>Pichhle 20, 50 ya 200 dinon ke closing price ka simple average line.</td>
+      <td>Cricket run-rate line — smooth trend batati hai!</td>
+    </tr>
+    <tr>
+      <td><b>EMA (20 / 50)</b></td>
+      <td>Recent dinon ko zyada weightage dene wala fast average line.</td>
+      <td>SMA se thoda zyada responsive to latest news.</td>
+    </tr>
+    <tr>
+      <td><b>Golden Cross vs Death Cross</b></td>
+      <td><b>Golden:</b> SMA 50, SMA 200 ko niche se upar kaat de (bullish sign). <b>Death:</b> upar se niche kaat de (bearish warning).</td>
+      <td>Fast lane gaadi ka slow lane gaadi ko overtake karna!</td>
+    </tr>
+    <tr>
+      <td><b>RSI (14)</b></td>
+      <td>0 se 100 ka momentum meter. Check karta hai share zyada kharid liya gaya hai ya bech diya gaya hai.</td>
+      <td><b>&lt; 30</b> = Oversold (zyada pita hua). <b>&gt; 70</b> = Overbought (zyada dauda hua).</td>
+    </tr>
+    <tr>
+      <td><b>MACD (12,26,9)</b></td>
+      <td>Do EMAs ke beech ka gap — momentum badh raha hai ya ghat raha hai.</td>
+      <td>Car ka accelerator — green bars badhein matlab speed badh rahi!</td>
+    </tr>
+    <tr>
+      <td><b>Bollinger Bands</b></td>
+      <td>Price ke upar aur niche ek elastic rubber band (2 standard deviations).</td>
+      <td>Band patla (squeeze) = bada move aa sakta hai!</td>
+    </tr>
+    <tr>
+      <td><b>ATR (14)</b></td>
+      <td>Average True Range — share ek din mein avg kitne ₹ upar-niche hilta hai.</td>
+      <td>Volatility / heart-rate monitor (stop-loss ke liye useful).</td>
+    </tr>
+    <tr>
+      <td><b>ADX (14)</b></td>
+      <td>Trend kitna strong hai (direction nahi, sirf <i>taaqaat</i>!).</td>
+      <td>ADX &gt; 25 = strong trend; &lt; 20 = sideways/boring bazaar.</td>
+    </tr>
+    <tr>
+      <td><b>Stochastic &amp; CCI</b></td>
+      <td>Momentum oscillators jo overbought/oversold turning points batate hain.</td>
+      <td>RSI ke cousins — double-check karne ke kaam aate hain.</td>
+    </tr>
+    <tr>
+      <td><b>OBV &amp; MFI</b></td>
+      <td>Volume + Price ko jodkar dekhte hain ki asli paisa market mein aa raha hai ya nikal raha hai.</td>
+      <td>Check karta hai ki rally mein dum (asli buyers) hai ya nahi.</td>
+    </tr>
+    <tr>
+      <td><b>VWAP</b></td>
+      <td>Intraday Volume Weighted Average Price — din bhar ka asli average buyer price.</td>
+      <td>Bade mutual funds VWAP ko "fair intraday price" maante hain.</td>
+    </tr>
+    <tr>
+      <td><b>Relative Volume</b></td>
+      <td>Aaj ka volume ÷ pichhle 20 din ka average volume.</td>
+      <td>1.5x–2x+ = unusual badi activity (institutions active!).</td>
+    </tr>
+    <tr>
+      <td><b>Fibonacci &amp; Trendlines</b></td>
+      <td>Drawing tools: Support (floor jahan price rukta hai), Resistance (chhat jahan takrata hai), 38.2%/50%/61.8% pullback levels.</td>
+      <td>Graph par khud scale se lines kheenchna — Room mein save hoti hain!</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ==================== CHAPTER 7 ==================== -->
+<div class="page-break"></div>
+<h2 class="chapter"><span class="chapter-tag">Chapter 7</span>Market Breadth, Portfolio &amp; Quant Terms</h2>
+
+<h3>A. Market Mood &amp; Breadth Terms</h3>
+<div class="grid-2">
+  <div class="card">
+    <b class="ctitle">Advance / Decline Ratio (A/D)</b>
+    Aaj kitne shares <b>upar (Advance)</b> gaye ÷ kitne <b>niche (Decline)</b> gaye. Agar A/D &gt; 1 hai to poora bazaar positive mood mein hai!
+  </div>
+  <div class="card">
+    <b class="ctitle">INDIA VIX ("Fear Gauge")</b>
+    Bazaar mein kitna darr/halchal expected hai. <b>Kam VIX (10–15)</b> = shaant bazaar. <b>High VIX (20–30+)</b> = tez ups &amp; downs (darr!).
+  </div>
+  <div class="card">
+    <b class="ctitle">Sector Rotation</b>
+    Paisaa kabhi ek jagah nahi tikta — kabhi IT bhagta hai, kabhi Pharma, kabhi Banks. Heatmap &amp; Sector screen ye flow dikhati hai.
+  </div>
+  <div class="card">
+    <b class="ctitle">Alpha (vs Benchmark)</b>
+    Aapke sector/portfolio ne Nifty 50 se kitna <b>extra</b> return kamaya. E.g. Nifty +2% aur Sector +5% ⇒ Alpha = <b>+3%</b>!
+  </div>
+</div>
+
+<h3>B. Portfolio Intelligence Terms</h3>
+<table>
+  <thead>
+    <tr><th style="width:26%;">Term</th><th style="width:74%;">Simple Hinglish Explanation + Analogy</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>Weighted Avg Cost Basis (BigDecimal)</b></td>
+      <td>Agar aapne 10 shares ₹100 par aur 10 shares ₹200 par liye, to average cost = ₹150. App decimal rounding bugs se bachne ke liye <code>BigDecimal</code> (bank-grade math!) use karta hai.</td>
+    </tr>
+    <tr>
+      <td><b>Realized vs Unrealized P&amp;L</b></td>
+      <td><b>Unrealized</b> = "kagaz par profit/loss" (share abhi becha nahi hai). <b>Realized</b> = share bechkar jeb mein jo pakka profit/loss aaya!</td>
+    </tr>
+    <tr>
+      <td><b>XIRR (Extended Internal Rate of Return)</b></td>
+      <td>Agar aap alag-alag dates par thode-thode paise lagate ya nikalte ho (jaise SIP), to simple % galat hota hai. <b>XIRR</b> exact saalana (annualized) return nikalta hai! App isme Newton-Raphson math solver use karta hai.</td>
+    </tr>
+    <tr>
+      <td><b>Volatility (Annualized)</b></td>
+      <td>Portfolio kitna zyada upar-niche jhoolta (roller-coaster) hai. Kam volatility = neend achi aati hai!</td>
+    </tr>
+    <tr>
+      <td><b>Max Drawdown</b></td>
+      <td>Portfolio apne <b>highest peak se sabse niche kitne % gira</b>. E.g. ₹1,00,000 → ₹80,000 = <b>−20% Max Drawdown</b>.</td>
+    </tr>
+    <tr>
+      <td><b>Sharpe &amp; Sortino Ratio</b></td>
+      <td>"Risk ke badle kitna extra return mila?" (FD rate ~6.5% se upar!). <b>Sharpe</b> saari halchal ginta hai; <b>Sortino</b> sirf <i>niche girne wale (bad)</i> risk ko ginta hai!</td>
+    </tr>
+    <tr>
+      <td><b>HHI Concentration</b></td>
+      <td>Check karta hai ki aapne saare ande (paise) ek hi tokri mein to nahi rakh diye! Kam HHI = acha diversification; High HHI = zyada concentration risk.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>C. Backtesting &amp; Paper Trading Terms</h3>
+<div class="box box-blue">
+  <b class="title">Look-Ahead Bias Kya Hota Hai? (Most Important Quant Concept!)</b>
+  Socho koi student bolta hai "main 100/100 launga" — par usne <b>exam se pehle paper dekh liya tha!</b> Aise results nakli hote hain.<br>
+  Bahut beginner backtesters yahi galti karte hain (aaj ka close price dekhkar aaj hi ke close par trade kar lete hain).<br>
+  <b>StockLens Pro isse rokta hai:</b> Signal aaj shaam <code>close(t)</code> par check hota hai, aur virtual buy/sell agle din subah <code>open(t+1)</code> par hota hai — bilkul real life!
+</div>
+
+<ul>
+  <li><b>Brokerage &amp; Slippage:</b> Real market mein kharidne-bechne par chhoti fees (brokerage) lagti hai aur price thoda aage-piche (slippage) milta hai. Backtester dono cut karke realistic result deta hai!</li>
+  <li><b>Stop-Loss (SL) &amp; Take-Profit (TP):</b> "8% niche gaya to bech do (bada loss roko)" = Stop-Loss. "20% upar gaya to profit lock karo" = Take-Profit.</li>
+  <li><b>Win Rate &amp; Profit Factor:</b> 100 mein se kitni trades profit mein band hui = Win Rate. Total jeet ÷ Total haar = Profit Factor (&gt; 1.5 achha).</li>
+  <li><b>Market / Limit / Stop Orders (Paper Trade):</b> <b>Market</b> = abhi jo price hai uspe turant le lo. <b>Limit</b> = "jab ₹1700 par aaye tabhi lena". <b>Stop</b> = "trigger price cross hote hi order fire karo".</li>
+  <li><b>Survivorship Bias (Honest Limitation):</b> Jo companies past mein band/delist ho gayi wo aaj ke dataset mein nahi hoti — humne app ke limitations note mein ye imaandari se likha hai!</li>
+</ul>
+
+<!-- ==================== CHAPTER 8 ==================== -->
+<div class="page-break"></div>
+<h2 class="chapter"><span class="chapter-tag">Chapter 8</span>Security, Data Modes, Offline Support &amp; Lens AI</h2>
+
+<h3>1. Safe AST Screener (Hacker-Proof Kaise Hai?)</h3>
+<p>Jab user screener mein apni custom rule type karta hai — jaise <code>MarketCap &gt; 10000 Cr AND ROCE &gt; 20</code> — to kamzor apps us text ko seedha database SQL mein daal deti hain. Hacker wahan <code>; DROP TABLE stocks;--</code> likhkar poora database delete kar sakta hai (<b>SQL Injection</b>).</p>
+<div class="code">
+User Query:  MarketCap &gt; 10000 Cr AND (ROCE &gt; 20 OR ROE &gt; 25) AND DebtToEquity &lt; 0.5<br>
+Step 1:      Tokenizer (shabdon/units ko todta hai — space + Cr, L, K, % samajhta hai)<br>
+Step 2:      AST Parser (Rule tree banata hai &amp; sirf allowed metrics check karta hai)<br>
+Step 3:      Safe Evaluator (ZERO SQL, ZERO eval()! Injection attempt = turant BLOCK ✓)
+</div>
+
+<h3>2. Four Transparent Data Modes</h3>
+<table>
+  <thead><tr><th>Mode</th><th>Matlab</th><th>Status in v1.1.0</th></tr></thead>
+  <tbody>
+    <tr><td><span class="pill pill-amber">DEMO DATA</span></td><td>60 deterministic synthetic NSE/BSE research stocks (practice &amp; testing).</td><td><b>Active Default</b> (Har screen par badged)</td></tr>
+    <tr><td><span class="pill">HISTORICAL</span></td><td>Licensed end-of-day (EOD) historical market bars.</td><td>Provider-ready interface</td></tr>
+    <tr><td><span class="pill pill-blue">DELAYED</span></td><td>15-min delayed feed from authorized data provider.</td><td>Requires API key in backend <code>.env</code></td></tr>
+    <tr><td><span class="pill">REAL-TIME</span></td><td>Live WebSocket stream from authorized broker/exchange API.</td><td>Requires commercial license + key</td></tr>
+  </tbody>
+</table>
+
+<h3>3. Offline-First Architecture (Netflix Download Analogy)</h3>
+<p>Jaise Netflix par movie download karke flight mein bina network dekh sakte ho, waise hi <b>Room Database</b> aapke saare watchlists, portfolios, transactions, saved screeners, notes, chart drawings, alerts aur cached stocks ko phone mein save rakhta hai.</p>
+
+<h3>4. Lens AI Assistant (Zero API Cost, Zero Fake Numbers!)</h3>
+<p>Lens AI ek <b>grounded assistant</b> hai jo bina kisi paid OpenAI/Gemini API key ke offline chalta hai:</p>
+<ul>
+  <li>Normal English sentence ko validated <b>Screener AST query</b> mein convert karta hai.</li>
+  <li>2 stocks (jaise INFY vs TCS) ko actual DEMO numbers se side-by-side compare karta hai.</li>
+  <li>ROCE, ROE, DuPont, RSI, MACD, Piotroski, Altman Z-Score jaise concepts simple words mein samjhata hai.</li>
+  <li><b>Zero Hallucination Rule:</b> Har answer mein sources/citations deta hai, facts aur interpretation ko alag batata hai, aur kabhi buy/sell guarantee nahi deta!</li>
+</ul>
+
+<!-- ==================== CHAPTER 9 ==================== -->
+<div class="page-break"></div>
+<h2 class="chapter"><span class="chapter-tag">Chapter 9</span>Project Summary, Verification &amp; Links</h2>
+
+<div class="box box-green">
+  <b class="title">StockLens Pro v1.1.0 — Verified Engineering Snapshot</b>
+  <ul>
+    <li><b>Created by:</b> Ansh Gupta</li>
+    <li><b>App Type:</b> 100% Native Android (Kotlin + Jetpack Compose + Material 3 + Hilt + Room + DataStore + Retrofit + Compose Canvas)</li>
+    <li><b>Modules:</b> 18 clean Gradle modules (<code>:app</code>, 8 <code>:core:*</code>, 9 <code>:feature:*</code>)</li>
+    <li><b>Backend:</b> Python FastAPI + PostgreSQL + Redis + SQLAlchemy + Alembic + WebSocket + Docker Compose + Pytest</li>
+    <li><b>Android Build Verification:</b> <code>:app:assembleDebug</code> — <b>BUILD SUCCESSFUL</b> (<code>20.30 MB</code> APK)</li>
+    <li><b>Android Unit Tests:</b> <code>:core:data:testDebugUnitTest</code> — <b>7 / 7 PASSED</b> (0 failures, 0 errors)</li>
+    <li><b>Live Web Demo Deploy:</b> GitHub Pages — <b>SUCCESS</b></li>
+    <li><b>Splash Screen (v1.1.0):</b> Animated brand mark + emerald glow + <b>"Created by Ansh Gupta"</b> reflected on Android, Settings, Web Demo, README &amp; CHANGELOG!</li>
+  </ul>
+</div>
+
+<h3>Direct Links (Click / Open in Browser)</h3>
+<table>
+  <thead><tr><th style="width:30%;">Resource</th><th style="width:70%;">URL</th></tr></thead>
+  <tbody>
+    <tr><td><b>GitHub Repository</b></td><td>https://github.com/Ansh79825/StockLensPro</td></tr>
+    <tr><td><b>Live Interactive Web Demo</b></td><td>https://ansh79825.github.io/StockLensPro/</td></tr>
+    <tr><td><b>Download Android APK (v1.1.0)</b></td><td>https://github.com/Ansh79825/StockLensPro/releases/download/v1.1.0/StockLensPro-v1.1.0-debug.apk</td></tr>
+    <tr><td><b>Latest Release Page</b></td><td>https://github.com/Ansh79825/StockLensPro/releases/tag/v1.1.0</td></tr>
+    <tr><td><b>Developer Hinglish Docs</b></td><td>github.com/Ansh79825/StockLensPro/blob/main/docs/LEARNING_GUIDE.md</td></tr>
+  </tbody>
+</table>
+
+<h3>Apne Laptop (Windows) Par Kaise Chalayein?</h3>
+<div class="code">
+# 1. Project download karo<br>
+git clone https://github.com/Ansh79825/StockLensPro.git<br>
+<br>
+# 2. Android Studio mein folder open karke Run button dabao (ya CLI se build karo)<br>
+gradle :core:data:testDebugUnitTest :app:assembleDebug<br>
+<br>
+# 3. Optional: Backend API (Docker se) run karo<br>
+docker compose -f infrastructure/docker-compose.yml up --build<br>
+# API Docs: http://localhost:8000/docs   |   Android Emulator URL: http://10.0.2.2:8000/api/v1/
+</div>
+
+<div class="box box-amber" style="margin-top:16px;">
+  <b class="title">Honest Limitations &amp; Future Roadmap</b>
+  <ul>
+    <li>Current dataset <b>60 deterministic synthetic NSE/BSE DEMO stocks</b> use karta hai — real live feed ke liye authorized paid exchange/broker API key zaroori hoti hai.</li>
+    <li>Local machine par Python/Docker install na hone ki wajah se FastAPI backend tests local nahi chalaye gaye (GitHub Actions CI workflow mein configured hain).</li>
+    <li>Future additions: Firebase Cloud Messaging push alerts, Google Sign-In via Credential Manager, licensed market feed integration, Compose UI tests &amp; Macrobenchmark profiles.</li>
+  </ul>
+</div>
+
+<div class="box box-slate" style="margin-top:18px;text-align:center;padding:16px;">
+  <div style="font-size:15pt;font-weight:800;color:#0b1628;">StockLens <span style="color:#10b981;">Pro</span></div>
+  <div style="font-size:9.5pt;color:#475569;margin:4px 0;">Stock Market Intelligence Platform — Educational Research &amp; Paper Trading</div>
+  <div style="font-size:10.5pt;font-weight:700;color:#0f172a;margin-top:6px;">Created by Ansh Gupta</div>
+  <div class="small-muted" style="margin-top:4px;">Not SEBI-registered investment advice · Always verify real financial filings before investing.</div>
+</div>
+
+</body>
+</html>

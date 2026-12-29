@@ -8,7 +8,8 @@
 
 - **Live Interactive Web Demo (GitHub Pages):** https://ansh79825.github.io/StockLensPro/
 - **Android APK Download (Latest Release):** https://github.com/Ansh79825/StockLensPro/releases/latest
-- **Hinglish Learning Guide:** [docs/LEARNING_GUIDE.md](docs/LEARNING_GUIDE.md)
+- **Hinglish Explanation PDF (Non-Technical + Stock Terms):** [docs/StockLens_Pro_Complete_Hinglish_Guide.pdf](docs/StockLens_Pro_Complete_Hinglish_Guide.pdf) ([Direct PDF Download](https://github.com/Ansh79825/StockLensPro/releases/download/v1.1.0/StockLens_Pro_Complete_Hinglish_Guide.pdf))
+- **Hinglish Learning Guide (Developer Markdown):** [docs/LEARNING_GUIDE.md](docs/LEARNING_GUIDE.md)
 - **Architecture & Mermaid Diagrams:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
 ## Overview
