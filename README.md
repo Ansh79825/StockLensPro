@@ -1,6 +1,6 @@
 # StockLens Pro — Advanced Stock Market Intelligence Platform
 
-> **Educational Research & Paper-Trading Platform** for the Indian Equity Market (NSE/BSE), designed for global extensibility.
+> **Created by Ansh Gupta** · **Educational Research & Paper-Trading Platform** for the Indian Equity Market (NSE/BSE), designed for global extensibility.
 
 [![StockLens Pro CI/CD](https://github.com/Ansh79825/StockLensPro/actions/workflows/ci.yml/badge.svg)](https://github.com/Ansh79825/StockLensPro/actions/workflows/ci.yml)
 

@@ -126,12 +126,47 @@
   }
   .chip.on { background: var(--primary-bg); color: var(--primary); border-color: var(--primary); }
   .hidden { display: none; }
+  #splash {
+    position: fixed; inset: 0; z-index: 100;
+    background: linear-gradient(180deg, #06090f 0%, #090d14 55%, #0a141d 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: opacity 0.45s ease, visibility 0.45s ease;
+  }
+  #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+  .splash-logo {
+    width: 88px; height: 88px; border-radius: 22px; background: #0e1624;
+    border: 1px solid rgba(16, 185, 129, 0.45); display: grid; place-items: center;
+    box-shadow: 0 12px 40px rgba(16, 185, 129, 0.16);
+    animation: popIn 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes popIn { from { opacity: 0; transform: scale(0.84); } to { opacity: 1; transform: scale(1); } }
+  .splash-credit {
+    position: absolute; bottom: 40px; text-align: center;
+  }
   footer {
     max-width: 1180px; margin: 16px auto 30px; padding: 0 18px; color: var(--dim); font-size: 11px;
   }
 </style>
 </head>
 <body>
+<div id="splash">
+  <div class="splash-logo">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+      <rect x="2" y="14" width="3.2" height="7" rx="1" fill="#10b981"/>
+      <rect x="7.6" y="10" width="3.2" height="11" rx="1" fill="#10b981"/>
+      <rect x="13.2" y="7" width="3.2" height="14" rx="1" fill="#10b981"/>
+      <rect x="18.8" y="3" width="3.2" height="18" rx="1" fill="#38bdf8"/>
+      <path d="M2 12.5 L9 7.8 L14.5 9.8 L21.2 2.2" stroke="#f8fafc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <div style="margin-top:20px;font-size:28px;font-weight:800;color:#f1f5f9;letter-spacing:-0.5px;">StockLens Pro</div>
+  <div style="margin-top:6px;font-size:11px;font-weight:700;color:#10b981;letter-spacing:1.6px;">STOCK MARKET INTELLIGENCE PLATFORM</div>
+  <div style="margin-top:6px;font-size:12px;color:#8e9db5;">NSE · BSE · Research · Screener · Analytics</div>
+  <div class="splash-credit">
+    <div style="font-size:10px;color:#6b7c93;letter-spacing:0.8px;">Created by</div>
+    <div style="font-size:15px;font-weight:700;color:#f1f5f9;margin-top:2px;">Ansh Gupta</div>
+  </div>
+</div>
 <header>
   <div class="brand">
     <div class="logo">
@@ -302,7 +337,7 @@
 </main>
 
 <footer>
-  <b>Disclaimer:</b> StockLens Pro is an educational research & paper-trading platform. All prices, fundamentals, and historical candles in this live preview use deterministic DEMO data and are NOT live NSE/BSE market quotes or investment advice.
+  <b>Created by Ansh Gupta</b> · <b>Disclaimer:</b> StockLens Pro is an educational research & paper-trading platform. All prices, fundamentals, and historical candles in this live preview use deterministic DEMO data and are NOT live NSE/BSE market quotes or investment advice.
 </footer>
 
 <script>
@@ -519,6 +554,7 @@ function askLensAI() {
   document.getElementById("aiOut").textContent = out;
 }
 renderDashboard();
+setTimeout(() => document.getElementById("splash")?.classList.add("hide"), 1900);
 </script>
 </body>
 </html>

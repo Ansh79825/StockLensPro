@@ -172,7 +172,7 @@ fun SettingsScreen(
                 Text("About StockLens Pro", style = MaterialTheme.typography.titleMedium, color = c.textPrimary)
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    "Version 1.0.0 · Native Kotlin + Jetpack Compose + Material 3 + Hilt + Room + Compose Canvas Charts.\n\nDisclaimer: StockLens Pro is an educational financial research & paper-trading platform. It is NOT a registered investment advisor or real-money brokerage.",
+                    "Version 1.1.0 · Created by Ansh Gupta\nNative Kotlin + Jetpack Compose + Material 3 + Hilt + Room + Compose Canvas Charts.\n\nDisclaimer: StockLens Pro is an educational financial research & paper-trading platform. It is NOT a registered investment advisor or real-money brokerage.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = c.textSecondary
                 )

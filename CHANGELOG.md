@@ -1,5 +1,12 @@
 # Changelog — StockLens Pro
 
+## [1.1.0] — 2026-12-29
+### Added
+- Animated **StockLens Pro Splash Screen** (`SplashScreen.kt`) with custom Canvas brand mark, emerald glow, smooth scale/fade-out transition, and **Created by Ansh Gupta** creator credit.
+- Matching animated splash screen & footer credit added to the interactive live web demo (`web-demo/index.html`).
+- Added **Created by Ansh Gupta** credit to `SettingsScreen.kt` About card and `README.md`.
+- Bumped Android app version to `1.1.0` (`versionCode = 2`).
+
 ## [1.0.0] — 2026-12-29
 ### Added
 - Complete 18-module native Android architecture (`Kotlin` + `Jetpack Compose` + `Material 3` + `Hilt` + `Room` + `DataStore` + `Retrofit`).
